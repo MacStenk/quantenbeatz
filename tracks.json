@@ -1,5 +1,31 @@
 [
   {
+    "slug": "nullpunkt-124",
+    "title": "Nullpunkt 124",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Melodic Minimal / Electro-Techno",
+    "genre_tag": "Minimal Techno",
+    "bpm": 124,
+    "key": "4A",
+    "mood_en": "6-minute melodic minimal electro-techno opening: punchy 909 transients, warm analog sub-bass, atmospheric breakdown & vocal hooks.",
+    "mood_de": "6-minütiges Melodic-Minimal-Electro-Techno-Opening: straffe 909-Transienten, warmer analoger Sub-Bass, atmosphärischer Breakdown & Vocal-Hooks.",
+    "preview_url": "previews/nullpunkt-124.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-nullpunkt-124/nullpunkt-124.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-nullpunkt-124/nullpunkt-124.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-nullpunkt-124",
+    "youtube_url": "https://youtu.be/cDTPaKDpFG4",
+    "cues": [
+      0.0,
+      30.97,
+      108.39,
+      154.84,
+      185.81,
+      263.23,
+      278.71,
+      340.65
+    ]
+  },
+  {
     "slug": "gta-secret-rules-background",
     "title": "GTA Secret Rules Background",
     "artist": "QuantenBeatz",
