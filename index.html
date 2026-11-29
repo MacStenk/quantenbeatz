@@ -1990,13 +1990,18 @@
         selA = Math.max(0, Math.min(1, abLoopStart / dur));
         selB = Math.max(0, Math.min(1, abLoopEnd / dur));
       }
-      if (selA >= 0 && selB > selA) {
+      const hasSel = selA >= 0 && selB > selA;
+      if (hasSel) {
         const sx = selA * wW, sw = (selB - selA) * wW;
-        wctx.fillStyle = isDraggingLoop ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.11)";
+        wctx.fillStyle = isDraggingLoop ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.13)";
         wctx.fillRect(sx, 2 * wSc, sw, wH - 4 * wSc);
-        wctx.fillStyle = "rgba(255,255,255,0.9)";
-        wctx.fillRect(sx, 2 * wSc, 2 * wSc, wH - 4 * wSc);
-        wctx.fillRect(sx + sw - 2 * wSc, 2 * wSc, 2 * wSc, wH - 4 * wSc);
+        wctx.fillStyle = "#ffffff";
+        wctx.fillRect(sx, 2 * wSc, 2.2 * wSc, wH - 4 * wSc);
+        wctx.fillRect(sx + sw - 2.2 * wSc, 2 * wSc, 2.2 * wSc, wH - 4 * wSc);
+        // Subtle top & bottom rail connecting A and B
+        wctx.fillStyle = "rgba(255,255,255,0.55)";
+        wctx.fillRect(sx, 2 * wSc, sw, 1.5 * wSc);
+        wctx.fillRect(sx, wH - 3.5 * wSc, sw, 1.5 * wSc);
       }
 
       const gap = 2.5 * wSc;
@@ -2013,18 +2018,34 @@
         }
         const h = Math.max(4 * wSc, amp * (wH - 12 * wSc));
         const y = wMid - h / 2;
-        const played = barFrac <= prog;
-        const hovered = hoverFrac >= 0 && barFrac <= hoverFrac && !played;
-        if (played) {
-          wctx.fillStyle = "#ffffff";
-          wctx.shadowColor = "rgba(255,255,255,0.55)";
-          wctx.shadowBlur = 8 * wSc;
-        } else if (hovered) {
-          wctx.fillStyle = "rgba(255,255,255,0.52)";
-          wctx.shadowBlur = 0;
+        if (hasSel) {
+          const inSel = barFrac >= selA && barFrac <= selB;
+          if (inSel && barFrac <= prog) {
+            wctx.fillStyle = "#ffffff";
+            wctx.shadowColor = "rgba(255,255,255,0.65)";
+            wctx.shadowBlur = 9 * wSc;
+          } else if (inSel) {
+            wctx.fillStyle = "rgba(255,255,255,0.72)";
+            wctx.shadowBlur = 0;
+          } else {
+            // Outside active loop: clearly dimmed so the loop pops out!
+            wctx.fillStyle = "rgba(255,255,255,0.15)";
+            wctx.shadowBlur = 0;
+          }
         } else {
-          wctx.fillStyle = "rgba(255,255,255,0.22)";
-          wctx.shadowBlur = 0;
+          const played = barFrac <= prog;
+          const hovered = hoverFrac >= 0 && barFrac <= hoverFrac && !played;
+          if (played) {
+            wctx.fillStyle = "#ffffff";
+            wctx.shadowColor = "rgba(255,255,255,0.55)";
+            wctx.shadowBlur = 8 * wSc;
+          } else if (hovered) {
+            wctx.fillStyle = "rgba(255,255,255,0.52)";
+            wctx.shadowBlur = 0;
+          } else {
+            wctx.fillStyle = "rgba(255,255,255,0.22)";
+            wctx.shadowBlur = 0;
+          }
         }
         wctx.beginPath();
         wctx.roundRect(x, y, Math.max(2 * wSc, barW), h, 2 * wSc);
