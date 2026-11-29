@@ -758,10 +758,12 @@
     }
 
     function snapLoopToGrid(rawStart, rawEnd, dur) {
-      const bpm = (activeTrack && Number(activeTrack.bpm)) || 124;
+      const bpm = (activeTrack && (Number(activeTrack.bpm_exact) || Number(activeTrack.bpm))) || 124;
       const beatSec = 60 / bpm;
       const barSec = beatSec * 4;
-      const phase = (activeTrack && beatPhaseCache.get(activeTrack.slug)) || 0;
+      const phase = (activeTrack && typeof activeTrack.beat_phase === "number")
+        ? activeTrack.beat_phase
+        : ((activeTrack && beatPhaseCache.get(activeTrack.slug)) || 0);
       const a0 = Math.max(0, Math.min(rawStart, rawEnd));
       const b0 = Math.min(dur, Math.max(rawStart, rawEnd));
       const rawLen = Math.max(beatSec, b0 - a0);
@@ -1358,10 +1360,12 @@
         const dur = getPlayDur();
         if (!activeTrack || !isFinite(dur) || dur <= 0) return;
         const bars = Number(btn.dataset.bars) || 8;
-        const bpm = Number(activeTrack.bpm) || 124;
+        const bpm = Number(activeTrack.bpm_exact) || Number(activeTrack.bpm) || 124;
         const beatSec = 60 / bpm;
         const barSec = beatSec * 4;
-        const phase = beatPhaseCache.get(activeTrack.slug) || 0;
+        const phase = (typeof activeTrack.beat_phase === "number")
+          ? activeTrack.beat_phase
+          : (beatPhaseCache.get(activeTrack.slug) || 0);
         const cur = getPlayTime();
         let start = Math.max(0, phase + Math.round((cur - phase) / beatSec) * beatSec);
         let end = start + bars * barSec;
