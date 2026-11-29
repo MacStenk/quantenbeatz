@@ -470,8 +470,8 @@
           <div class="deck-actions">
             <a id="dlMp3" class="act solid" href="#" download>MP3 320K</a>
             <a id="dlWav" class="act" href="#" download>WAV</a>
-            <button id="btnLoop" class="act" type="button" title="Loop Playback (No Fade in 8s Clip)">↻ LOOP</button>
-            <button id="btnClip" class="act" type="button" title="Record 8s Video Sample with Audio">● 8S CLIP</button>
+            <button id="btnLoop" class="act" type="button" title="Loop Playback (No Fade in 66s Clip)">↻ LOOP</button>
+            <button id="btnClip" class="act" type="button" title="Record 66s Video Sample with Audio">● 66S CLIP</button>
             <button id="btnFullRec" class="act" type="button" title="Record Full Track Video (from 0:00 until end or Stop)">● FULL REC</button>
             <button id="btnCredit" class="act" type="button" data-i18n="copyCredit">Copy Credit</button>
             <button id="btnShare" class="act" type="button" data-i18n="copyLink">Copy Link</button>
@@ -1215,7 +1215,7 @@
     }
     btnLoop.onclick = () => setLoop(!isLoopOn);
 
-    // 1-Click 8-Second Video Sample Recorder (1080x1920 9:16 Reels/Shorts/TikTok)
+    // 1-Click 66-Second Video Sample Recorder (1080x1920 9:16 Reels/Shorts/TikTok)
     const btnClip = document.getElementById("btnClip");
     const recCanvas = document.createElement("canvas");
     recCanvas.width = 1080;
@@ -1226,10 +1226,13 @@
     logoImg.src = "qb-logo.png?v=3";
     let isRecordingClip = false;
     let isFullRecMode = false;
+    let activeClipRec = null;
+    let clipTimer = null;
+    let lastClipUrl = null;
     let activeFullRec = null;
     let fullRecTimer = null;
     let recStartMs = 0;
-    const CLIP_DUR_S = 8.0;
+    const CLIP_DUR_S = 66.0;
     const FADE_IN_S = 0.6;
     const FADE_OUT_S = 1.1;
 
@@ -1300,7 +1303,17 @@
     }
 
     btnClip.onclick = async () => {
+      if (activeClipRec && activeClipRec.state !== "inactive") {
+        if (clipTimer) { clearInterval(clipTimer); clipTimer = null; }
+        activeClipRec.stop();
+        if (recGain && audioCtx) {
+          recGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          recGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+        }
+        return;
+      }
       if (isRecordingClip || !activeTrack) return;
+      const recSlug = activeTrack.slug || "quantenbeatz";
       ensureAudioGraph();
       if (!isAudioPlaying()) {
         if (activeTrack.mashup && isLoopOn) {
@@ -1336,26 +1349,32 @@
 
       const chunks = [];
       const recOpts = {
-        videoBitsPerSecond: 16000000,
+        videoBitsPerSecond: 10000000,
         audioBitsPerSecond: 256000
       };
       if (chosen.mime) recOpts.mimeType = chosen.mime;
       const rec = new MediaRecorder(combined, recOpts);
+      activeClipRec = rec;
 
       rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
       rec.onstop = () => {
+        if (clipTimer) { clearInterval(clipTimer); clipTimer = null; }
+        activeClipRec = null;
         isRecordingClip = false;
         btnClip.textContent = prevTxt;
         btnClip.classList.remove("done");
+        if (lastClipUrl) {
+          try { URL.revokeObjectURL(lastClipUrl); } catch (_) {}
+        }
         const blob = new Blob(chunks, { type: chosen.mime || "video/webm" });
         const url = URL.createObjectURL(blob);
+        lastClipUrl = url;
         const a = document.createElement("a");
         a.href = url;
-        a.download = `${activeTrack.slug}-8s-clip.${chosen.ext}`;
+        a.download = `${recSlug}-66s-clip.${chosen.ext}`;
         document.body.appendChild(a);
         a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        setTimeout(() => a.remove(), 2000);
       };
 
       // Smooth Audio Fade-In (0.6s) & Fade-Out (1.1s) — disabled when Loop is ON
@@ -1374,16 +1393,17 @@
       }
 
       drawRecFrame();
-      rec.start(200);
+      rec.start(500);
 
-      let left = 8;
+      let left = Math.round(CLIP_DUR_S);
       btnClip.textContent = `● REC ${left}S`;
-      const timer = setInterval(() => {
+      clipTimer = setInterval(() => {
         left--;
         if (left > 0) {
           btnClip.textContent = `● REC ${left}S`;
         } else {
-          clearInterval(timer);
+          clearInterval(clipTimer);
+          clipTimer = null;
           if (rec.state !== "inactive") rec.stop();
           if (recGain && audioCtx) {
             recGain.gain.cancelScheduledValues(audioCtx.currentTime);
