@@ -124,7 +124,21 @@
     .deck-mood { margin: 0 0 18px; font-size: 13px; color: var(--fg-dim); }
 
     /* Custom Waveform / Spectrum Scrubber */
-    .scrub-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .scrub-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .loop-bar {
+      display: none; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
+      margin: 0 auto 14px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 1.4px; color: var(--fg-dim);
+    }
+    .loop-bar.show { display: flex; }
+    .loop-chip {
+      background: transparent; color: var(--fg-dim); border: 1px solid var(--line);
+      border-radius: 999px; padding: 3px 9px; font-family: var(--mono); font-size: 9.5px;
+      letter-spacing: 1.2px; cursor: pointer; transition: .15s; text-transform: uppercase;
+    }
+    .loop-chip:hover { color: #fff; border-color: #fff; }
+    .loop-chip.active { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+    .loop-info { color: rgba(255,255,255,0.75); padding: 0 4px; }
     .play-circle {
       width: 42px; height: 42px; border-radius: 50%; border: 1px solid #fff;
       background: #fff; color: #000; display: grid; place-items: center;
@@ -449,10 +463,18 @@
 
           <div class="scrub-row">
             <button id="btnPlay" class="play-circle" type="button" aria-label="Play / Pause">▶</button>
-            <div id="scrubTrack" class="scrub-track" title="Click to seek">
+            <div id="scrubTrack" class="scrub-track" title="Click to seek · Drag to create Beat-Snapped Loop · Double-click to clear">
               <canvas id="waveCanvas" width="1280" height="192"></canvas>
             </div>
             <div id="timeTxt" class="time-txt">0:00 / 0:00</div>
+          </div>
+
+          <div id="loopBar" class="loop-bar">
+            <span id="loopInfo" class="loop-info">BEAT-LOOP</span>
+            <button class="loop-chip" type="button" data-bars="4">4T</button>
+            <button class="loop-chip" type="button" data-bars="8">8T</button>
+            <button class="loop-chip" type="button" data-bars="16">16T</button>
+            <button id="btnClearLoop" class="loop-chip" type="button" title="Clear A-B Loop">×</button>
           </div>
 
           <div class="vol-row" title="Volume (Click, Drag or Scroll)">
@@ -648,8 +670,134 @@
     const timeTxt = document.getElementById("timeTxt");
     const WAVE_BARS = 84;
     const waveCache = new Map();
+    const beatPhaseCache = new Map();
     let activePeaks = Array.from({ length: WAVE_BARS }, (_, i) => 0.25 + 0.55 * Math.abs(Math.sin(i * 0.28 + 0.7)) * Math.abs(Math.cos(i * 0.11)));
     let hoverFrac = -1;
+    let abLoopStart = null, abLoopEnd = null, abLoopBars = 0;
+    let isDraggingLoop = false, dragStartFrac = 0, dragCurFrac = 0, suppressNextClick = false;
+
+    function detectBeatPhase(audioBuf, bpm) {
+      if (!bpm || bpm < 60 || bpm > 200) return 0;
+      const sr = audioBuf.sampleRate;
+      const ch = audioBuf.getChannelData(0);
+      const maxSec = Math.min(audioBuf.duration, 45);
+      const hop = Math.max(1, Math.round(sr * 0.01)); // 10ms frames
+      const nFrames = Math.floor((maxSec * sr) / hop);
+      if (nFrames < 100) return 0;
+      // 1-pole lowpass (~150 Hz) to isolate kick/sub-bass transients
+      const alpha = (2 * Math.PI * 150) / (2 * Math.PI * 150 + sr);
+      const env = new Float32Array(nFrames);
+      let lp = 0;
+      for (let f = 0; f < nFrames; f++) {
+        let sum = 0;
+        const base = f * hop;
+        for (let j = 0; j < hop; j += 4) {
+          lp += alpha * ((ch[base + j] || 0) - lp);
+          sum += lp * lp;
+        }
+        env[f] = Math.sqrt(sum / Math.max(1, hop / 4));
+      }
+      // Positive onset flux
+      const flux = new Float32Array(nFrames);
+      for (let f = 1; f < nFrames; f++) flux[f] = Math.max(0, env[f] - env[f - 1]);
+      const beatSec = 60 / bpm;
+      const beatFrames = beatSec / 0.01;
+      const steps = Math.max(20, Math.round(beatFrames));
+      let bestPhase = 0, bestScore = -1;
+      for (let p = 0; p < steps; p++) {
+        const phaseF = (p / steps) * beatFrames;
+        let score = 0;
+        for (let k = 0; ; k++) {
+          const idx = Math.round(phaseF + k * beatFrames);
+          if (idx >= nFrames) break;
+          score += flux[idx] + 0.5 * (flux[idx - 1] || 0) + 0.5 * (flux[idx + 1] || 0);
+        }
+        if (score > bestScore) { bestScore = score; bestPhase = (p / steps) * beatSec; }
+      }
+      return bestPhase;
+    }
+
+    function hasAbLoop() {
+      return abLoopStart !== null && abLoopEnd !== null && (abLoopEnd - abLoopStart) > 0.25;
+    }
+
+    function updateLoopBarUI() {
+      const bar = document.getElementById("loopBar");
+      const info = document.getElementById("loopInfo");
+      if (!bar || !info) return;
+      const show = isLoopOn || hasAbLoop();
+      bar.classList.toggle("show", show);
+      if (hasAbLoop()) {
+        const barsTxt = abLoopBars > 0 ? ` · ${abLoopBars}T` : "";
+        info.textContent = `LOOP ${fmt(abLoopStart)}–${fmt(abLoopEnd)}${barsTxt}`;
+      } else {
+        info.textContent = lang === "de" ? "ZIEHE AUF TONSPUR ODER:" : "DRAG WAVEFORM OR:";
+      }
+      bar.querySelectorAll(".loop-chip[data-bars]").forEach(btn => {
+        btn.classList.toggle("active", hasAbLoop() && Number(btn.dataset.bars) === abLoopBars);
+      });
+      const clr = document.getElementById("btnClearLoop");
+      if (clr) clr.style.display = hasAbLoop() ? "inline-flex" : "none";
+    }
+
+    function snapLoopToGrid(rawStart, rawEnd, dur) {
+      const bpm = (activeTrack && Number(activeTrack.bpm)) || 124;
+      const beatSec = 60 / bpm;
+      const barSec = beatSec * 4;
+      const phase = (activeTrack && beatPhaseCache.get(activeTrack.slug)) || 0;
+      const a0 = Math.max(0, Math.min(rawStart, rawEnd));
+      const b0 = Math.min(dur, Math.max(rawStart, rawEnd));
+      const rawLen = Math.max(beatSec, b0 - a0);
+      // Snap start to nearest beat on the detected frequency grid
+      const snappedStart = Math.max(0, phase + Math.round((a0 - phase) / beatSec) * beatSec);
+      // Snap length to nearest musical bar count
+      const barChoices = [1, 2, 4, 8, 12, 16, 24, 32];
+      let bestBars = barChoices[0], bestDiff = Infinity;
+      for (const bc of barChoices) {
+        const d = Math.abs(bc * barSec - rawLen);
+        if (d < bestDiff) { bestDiff = d; bestBars = bc; }
+      }
+      let start = snappedStart;
+      let end = start + bestBars * barSec;
+      if (end > dur) {
+        end = Math.min(dur, phase + Math.floor((dur - phase) / beatSec) * beatSec);
+        start = Math.max(0, end - bestBars * barSec);
+      }
+      if (end - start < 0.5) { start = a0; end = Math.min(dur, Math.max(b0, a0 + barSec)); bestBars = 0; }
+      return { start, end, bars: bestBars };
+    }
+
+    function clearAbLoop(keepPlaying) {
+      const wasPlaying = isAudioPlaying();
+      const cur = getPlayTime();
+      abLoopStart = null;
+      abLoopEnd = null;
+      abLoopBars = 0;
+      updateLoopBarUI();
+      if (gaplessPlaying && !(activeTrack && activeTrack.mashup && isLoopOn)) {
+        stopGapless(false);
+        player.currentTime = cur;
+        if (wasPlaying && keepPlaying !== false) player.play().catch(() => {});
+      }
+    }
+
+    function applyAbLoop(start, end, bars, autoPlay) {
+      abLoopStart = start;
+      abLoopEnd = end;
+      abLoopBars = bars || 0;
+      if (!isLoopOn) {
+        isLoopOn = true;
+        player.loop = true;
+        if (btnLoop) {
+          btnLoop.classList.add("done");
+          btnLoop.textContent = lang === "de" ? "↻ LOOP AN" : "↻ LOOP ON";
+        }
+      }
+      updateLoopBarUI();
+      if (activeTrack && autoPlay !== false) {
+        startGapless(activeTrack, abLoopStart).catch(() => {});
+      }
+    }
 
     function seededPeaks(slug) {
       let h = 2166136261;
@@ -694,6 +842,7 @@
         }
         const norm = peaks.map(v => Math.max(0.12, Math.pow(v / maxP, 0.85)));
         waveCache.set(item.slug, norm);
+        beatPhaseCache.set(item.slug, detectBeatPhase(audioBuf, Number(item.bpm) || 124));
         if (activeTrack && activeTrack.slug === item.slug) activePeaks = norm;
         tmpCtx.close().catch(() => {});
       } catch (_) {}
@@ -756,7 +905,7 @@
     function stopGapless(resetOffset) {
       if (gaplessSrc) {
         if (gaplessPlaying && gaplessBuf && audioCtx) {
-          gaplessOffset = (audioCtx.currentTime - gaplessStartAt) % gaplessBuf.duration;
+          gaplessOffset = getPlayTime();
         }
         try { gaplessSrc.stop(); } catch (_) {}
         try { gaplessSrc.disconnect(); } catch (_) {}
@@ -774,14 +923,25 @@
       const buf = await getGaplessBuffer(item);
       if (!activeTrack || activeTrack.slug !== item.slug) return;
       gaplessBuf = buf;
-      const off = ((offsetSec !== undefined ? offsetSec : gaplessOffset) % buf.duration + buf.duration) % buf.duration;
+      const useAb = hasAbLoop();
+      const lStart = useAb ? Math.max(0, Math.min(abLoopStart, buf.duration - 0.1)) : 0;
+      const lEnd = useAb ? Math.max(lStart + 0.25, Math.min(abLoopEnd, buf.duration)) : buf.duration;
+      const span = lEnd - lStart;
+      let off = offsetSec !== undefined ? offsetSec : gaplessOffset;
+      if (useAb) {
+        if (off < lStart || off >= lEnd) off = lStart;
+      } else {
+        off = ((off % buf.duration) + buf.duration) % buf.duration;
+      }
       const src = audioCtx.createBufferSource();
       src.buffer = buf;
       src.loop = true;
+      src.loopStart = lStart;
+      src.loopEnd = lEnd;
       src.connect(loopGain);
       src.start(0, off);
       gaplessSrc = src;
-      gaplessStartAt = audioCtx.currentTime - off;
+      gaplessStartAt = audioCtx.currentTime - (off - lStart);
       gaplessPlaying = true;
       btnPlay.textContent = "❚❚";
       orbState.textContent = I18N[lang].playing;
@@ -789,14 +949,20 @@
 
     function isAudioPlaying() { return gaplessPlaying || !player.paused; }
     function getPlayDur() {
-      if (gaplessBuf && activeTrack && activeTrack.mashup && isLoopOn) return gaplessBuf.duration;
+      if (gaplessBuf && activeTrack && ((activeTrack.mashup && isLoopOn) || hasAbLoop())) return gaplessBuf.duration;
       return isFinite(player.duration) && player.duration > 0 ? player.duration : 0;
     }
     function getPlayTime() {
       if (gaplessPlaying && gaplessBuf && audioCtx) {
+        if (hasAbLoop()) {
+          const lStart = Math.max(0, Math.min(abLoopStart, gaplessBuf.duration - 0.1));
+          const lEnd = Math.max(lStart + 0.25, Math.min(abLoopEnd, gaplessBuf.duration));
+          const span = lEnd - lStart;
+          return lStart + (((audioCtx.currentTime - gaplessStartAt) % span) + span) % span;
+        }
         return ((audioCtx.currentTime - gaplessStartAt) % gaplessBuf.duration + gaplessBuf.duration) % gaplessBuf.duration;
       }
-      if (gaplessBuf && activeTrack && activeTrack.mashup && isLoopOn) return gaplessOffset;
+      if (gaplessBuf && activeTrack && ((activeTrack.mashup && isLoopOn) || hasAbLoop())) return gaplessOffset;
       return player.currentTime || 0;
     }
 
@@ -1000,7 +1166,11 @@
       if (changed) {
         stopGapless(true);
         gaplessBuf = null;
+        abLoopStart = null;
+        abLoopEnd = null;
+        abLoopBars = 0;
         setLoop(!!item.mashup);
+        updateLoopBarUI();
         try {
           if (location.hash !== `#${item.slug}`) {
             history.replaceState(null, "", `#${item.slug}`);
@@ -1035,13 +1205,13 @@
     function togglePlay() {
       if (!activeTrack && allTracks.length) { selectTrack(allTracks[0], true); return; }
       ensureAudioGraph();
-      if (activeTrack && activeTrack.mashup && isLoopOn) {
+      if (activeTrack && ((activeTrack.mashup && isLoopOn) || hasAbLoop())) {
         if (gaplessPlaying) {
           stopGapless(false);
           btnPlay.textContent = "▶";
           orbState.textContent = I18N[lang].paused;
         } else {
-          startGapless(activeTrack).catch(() => {});
+          startGapless(activeTrack, hasAbLoop() ? abLoopStart : gaplessOffset).catch(() => {});
         }
         return;
       }
@@ -1066,24 +1236,86 @@
     };
 
     const scrubEl = document.getElementById("scrubTrack");
+    let dragOriginX = 0;
+    scrubEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      const dur = getPlayDur();
+      if (!isFinite(dur) || dur <= 0) return;
+      const rect = scrubEl.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      dragOriginX = e.clientX;
+      dragStartFrac = frac;
+      dragCurFrac = frac;
+      isDraggingLoop = false;
+      scrubEl.setPointerCapture(e.pointerId);
+    });
+    scrubEl.addEventListener("pointermove", (e) => {
+      const rect = scrubEl.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      hoverFrac = frac;
+      if (scrubEl.hasPointerCapture(e.pointerId)) {
+        dragCurFrac = frac;
+        if (Math.abs(e.clientX - dragOriginX) > 8) isDraggingLoop = true;
+      }
+    });
+    scrubEl.addEventListener("pointerup", (e) => {
+      if (!scrubEl.hasPointerCapture(e.pointerId)) return;
+      scrubEl.releasePointerCapture(e.pointerId);
+      const dur = getPlayDur();
+      if (isDraggingLoop && isFinite(dur) && dur > 0) {
+        isDraggingLoop = false;
+        suppressNextClick = true;
+        const snapped = snapLoopToGrid(dragStartFrac * dur, dragCurFrac * dur, dur);
+        applyAbLoop(snapped.start, snapped.end, snapped.bars, true);
+      } else {
+        isDraggingLoop = false;
+      }
+    });
+    scrubEl.addEventListener("dblclick", () => {
+      if (hasAbLoop()) clearAbLoop(true);
+    });
     scrubEl.onclick = (e) => {
+      if (suppressNextClick) { suppressNextClick = false; return; }
       const dur = getPlayDur();
       if (!isFinite(dur) || dur <= 0) return;
       const rect = e.currentTarget.getBoundingClientRect();
       const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const target = frac * dur;
-      if (activeTrack && activeTrack.mashup && isLoopOn) {
+      if (activeTrack && ((activeTrack.mashup && isLoopOn) || hasAbLoop())) {
+        if (hasAbLoop() && (target < abLoopStart || target > abLoopEnd)) {
+          clearAbLoop(true);
+          player.currentTime = target;
+          return;
+        }
         gaplessOffset = target;
         if (gaplessPlaying) startGapless(activeTrack, target).catch(() => {});
       } else {
         player.currentTime = target;
       }
     };
-    scrubEl.onmousemove = (e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      hoverFrac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    };
     scrubEl.onmouseleave = () => { hoverFrac = -1; };
+
+    // 1-Click Bar Loop Chips (4T / 8T / 16T / Clear)
+    document.querySelectorAll("#loopBar .loop-chip[data-bars]").forEach(btn => {
+      btn.onclick = () => {
+        const dur = getPlayDur();
+        if (!activeTrack || !isFinite(dur) || dur <= 0) return;
+        const bars = Number(btn.dataset.bars) || 8;
+        const bpm = Number(activeTrack.bpm) || 124;
+        const beatSec = 60 / bpm;
+        const barSec = beatSec * 4;
+        const phase = beatPhaseCache.get(activeTrack.slug) || 0;
+        const cur = getPlayTime();
+        let start = Math.max(0, phase + Math.round((cur - phase) / beatSec) * beatSec);
+        let end = start + bars * barSec;
+        if (end > dur) {
+          end = Math.min(dur, phase + Math.floor((dur - phase) / beatSec) * beatSec);
+          start = Math.max(0, end - bars * barSec);
+        }
+        applyAbLoop(start, end, bars, true);
+      };
+    });
+    document.getElementById("btnClearLoop").onclick = () => clearAbLoop(true);
 
     // Hardware Segmented Volume Control (Click, Drag, Wheel, Mute, localStorage)
     const volBarsEl = document.getElementById("volBars");
@@ -1202,15 +1434,21 @@
         btnLoop.classList.toggle("done", isLoopOn);
         btnLoop.textContent = isLoopOn ? (lang === "de" ? "↻ LOOP AN" : "↻ LOOP ON") : "↻ LOOP";
       }
+      if (!isLoopOn) {
+        abLoopStart = null;
+        abLoopEnd = null;
+        abLoopBars = 0;
+      }
+      updateLoopBarUI();
       if (!isLoopOn && gaplessPlaying && activeTrack) {
         const cur = getPlayTime();
         stopGapless(false);
         player.currentTime = cur;
         player.play().catch(() => {});
-      } else if (isLoopOn && !player.paused && activeTrack && activeTrack.mashup) {
+      } else if (isLoopOn && !player.paused && activeTrack && (activeTrack.mashup || hasAbLoop())) {
         const cur = player.currentTime || 0;
         player.pause();
-        startGapless(activeTrack, cur).catch(() => {});
+        startGapless(activeTrack, hasAbLoop() ? abLoopStart : cur).catch(() => {});
       }
     }
     btnLoop.onclick = () => setLoop(!isLoopOn);
@@ -1316,8 +1554,8 @@
       const recSlug = activeTrack.slug || "quantenbeatz";
       ensureAudioGraph();
       if (!isAudioPlaying()) {
-        if (activeTrack.mashup && isLoopOn) {
-          try { await startGapless(activeTrack); } catch (_) {}
+        if ((activeTrack.mashup && isLoopOn) || hasAbLoop()) {
+          try { await startGapless(activeTrack, hasAbLoop() ? abLoopStart : gaplessOffset); } catch (_) {}
         } else {
           try { await player.play(); } catch (_) {}
         }
@@ -1679,6 +1917,24 @@
       const curT = getPlayTime();
       const prog = dur > 0 ? Math.max(0, Math.min(1, curT / dur)) : 0;
       if (gaplessPlaying && dur > 0) timeTxt.textContent = `${fmt(curT)} / ${fmt(dur)}`;
+      // Draw Beat-Snapped A-B Loop Selection Band or Live Drag Preview
+      let selA = -1, selB = -1;
+      if (isDraggingLoop) {
+        selA = Math.min(dragStartFrac, dragCurFrac);
+        selB = Math.max(dragStartFrac, dragCurFrac);
+      } else if (hasAbLoop() && dur > 0) {
+        selA = Math.max(0, Math.min(1, abLoopStart / dur));
+        selB = Math.max(0, Math.min(1, abLoopEnd / dur));
+      }
+      if (selA >= 0 && selB > selA) {
+        const sx = selA * wW, sw = (selB - selA) * wW;
+        wctx.fillStyle = isDraggingLoop ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.11)";
+        wctx.fillRect(sx, 2 * wSc, sw, wH - 4 * wSc);
+        wctx.fillStyle = "rgba(255,255,255,0.9)";
+        wctx.fillRect(sx, 2 * wSc, 2 * wSc, wH - 4 * wSc);
+        wctx.fillRect(sx + sw - 2 * wSc, 2 * wSc, 2 * wSc, wH - 4 * wSc);
+      }
+
       const gap = 2.5 * wSc;
       const barW = (wW - gap * (WAVE_BARS - 1)) / WAVE_BARS;
       const isPlaying = playingNow && analyser;
