@@ -53,6 +53,31 @@
     "energy": 8
   },
   {
+    "slug": "gta-secret-rules-background",
+    "title": "GTA Secret Rules Background",
+    "artist": "QuantenBeatz",
+    "genre": "Dark Synth / Gaming Background",
+    "genre_tag": "Gaming Synth",
+    "bpm": 146,
+    "bpm_exact": 146.25,
+    "beat_phase": 0.33,
+    "key": "Dark Minor",
+    "mood_en": "Atmospheric dark synth & pulsing gaming score built for YouTube commentary, lore videos & late-night streams.",
+    "mood_de": "Atmosphärischer Dark-Synth & treibender Gaming-Score für YouTube-Kommentare, Lore-Videos & Late-Night-Streams.",
+    "preview_url": "previews/gta-secret-rules-background.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-gta-secret-rules-background/gta-secret-rules-background.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-gta-secret-rules-background/gta-secret-rules-background.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-gta-secret-rules-background",
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.33,
+      14.69,
+      37.66,
+      75.41,
+      111.51
+    ]
+  },
+  {
     "slug": "resonanz-der-36-jahre",
     "title": "Resonanz der 36 Jahre",
     "artist": "Subsonik × Steven (QuantenBeatz)",
