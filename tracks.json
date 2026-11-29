@@ -6,7 +6,7 @@
     "genre": "Underground Dub Techno / Atmospheric",
     "genre_tag": "Dub Techno",
     "bpm": 124,
-    "key": "Major Arrival",
+    "key": "3A",
     "mood_en": "6-minute cathedral dub techno journey: raw analog sub-bass, infinite tape delays & a liberating major-key vocal drone.",
     "mood_de": "6-minütige Kathedralen-Dub-Techno-Reise: roher analoger Sub-Bass, unendliche Tape-Delays & befreiender Dur-Vocal-Drone.",
     "preview_url": "previews/resonanz-der-36-jahre-part-3.mp3",
@@ -39,15 +39,18 @@
       ]
     },
     "cues": [
-      0.01,
-      14.56,
-      153.76,
-      186.25,
-      283.25,
-      351.64
+      0.0,
+      15.48,
+      46.45,
+      92.91,
+      154.85,
+      185.82,
+      247.76,
+      282.6
     ],
-    "bpm_exact": 123.71,
-    "beat_phase": 0.01
+    "bpm_exact": 123.99,
+    "beat_phase": 0.0,
+    "energy": 8
   },
   {
     "slug": "resonanz-der-36-jahre",
@@ -56,7 +59,7 @@
     "genre": "Underground Dub Techno / Atmospheric",
     "genre_tag": "Dub Techno",
     "bpm": 124,
-    "key": "Deep Analog",
+    "key": "3A",
     "mood_en": "Original Part 1 from the Flow Music session: stripped-back sub-bass pressure, tape delays & resonant space.",
     "mood_de": "Original Part 1 aus der Flow-Music-Session: reduzierter Sub-Bass-Druck, Tape-Delays & resonanter Raum.",
     "preview_url": "previews/resonanz-der-36-jahre.mp3",
@@ -65,14 +68,16 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-resonanz-der-36-jahre",
     "youtube_url": "https://youtu.be/9drZgCLft4I",
     "cues": [
-      0.12,
-      14.59,
-      46.44,
-      91.8,
-      155.49
+      0.0,
+      15.48,
+      46.45,
+      77.42,
+      92.9,
+      123.87
     ],
-    "bpm_exact": 124.35,
-    "beat_phase": 0.119
+    "bpm_exact": 124.0,
+    "beat_phase": 0.0,
+    "energy": 8
   },
   {
     "slug": "traenen-der-freude",
@@ -81,7 +86,7 @@
     "genre": "Melodic Dub Techno / Emotional",
     "genre_tag": "Dub Techno",
     "bpm": 128,
-    "key": "Warm Major",
+    "key": "12A",
     "mood_en": "Wide dynamic dub techno with glowing harmonic chords, breathing reverb tails & pure emotional release.",
     "mood_de": "Dynamischer Dub Techno mit leuchtenden Akkorden, atmenden Hallfahnen & purer emotionaler Öffnung.",
     "preview_url": "previews/traenen-der-freude.mp3",
@@ -90,14 +95,17 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-traenen-der-freude",
     "youtube_url": "https://youtu.be/D8uFiKpwiMY",
     "cues": [
-      4.68,
-      32.88,
-      93.05,
-      123.6,
-      153.68
+      0.49,
+      33.3,
+      63.3,
+      78.3,
+      93.3,
+      123.3,
+      138.3
     ],
-    "bpm_exact": 127.65,
-    "beat_phase": 0.45
+    "bpm_exact": 128.0,
+    "beat_phase": 0.021,
+    "energy": 6
   },
   {
     "slug": "traenen-der-freude-take-2",
@@ -106,7 +114,7 @@
     "genre": "Melodic Dub Techno / Emotional",
     "genre_tag": "Dub Techno",
     "bpm": 126,
-    "key": "Warm Major",
+    "key": "7A",
     "mood_en": "Alternate studio take: tighter groove, deeper sub-pulse & shimmering melodic dub textures.",
     "mood_de": "Alternativer Studio-Take: strafferer Groove, tieferer Sub-Puls & schimmernde melodische Dub-Texturen.",
     "preview_url": "previews/traenen-der-freude-take-2.mp3",
@@ -115,14 +123,16 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-traenen-der-freude-take-2",
     "youtube_url": "https://youtu.be/b-D6imeO4pM",
     "cues": [
-      0.28,
-      29.43,
-      75.78,
-      121.66,
-      152.24
+      0.0,
+      30.46,
+      60.94,
+      76.18,
+      91.42,
+      121.89
     ],
-    "bpm_exact": 125.56,
-    "beat_phase": 0.279
+    "bpm_exact": 126.0,
+    "beat_phase": 0.0,
+    "energy": 6
   },
   {
     "slug": "federhall-und-tiefenstrom",
@@ -131,7 +141,7 @@
     "genre": "Dub Techno / Deep Analog",
     "genre_tag": "Dub Techno",
     "bpm": 126,
-    "key": "Deep Minor",
+    "key": "7A",
     "mood_en": "Spring reverb splashes drifting over a subterranean analog bass current with wide 12.6 LU dynamics.",
     "mood_de": "Federhall-Spritzer über einem unterirdischen analogen Bassstrom mit weiter 12,6-LU-Dynamik.",
     "preview_url": "previews/federhall-und-tiefenstrom.mp3",
@@ -140,14 +150,18 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-federhall-und-tiefenstrom",
     "youtube_url": "https://youtu.be/_1mu-SbB4C8",
     "cues": [
-      0.2,
-      30.16,
-      60.84,
-      102.22,
-      137.89
+      0.0,
+      30.48,
+      45.72,
+      60.95,
+      76.19,
+      91.43,
+      106.66,
+      137.14
     ],
-    "bpm_exact": 84.1,
-    "beat_phase": 0.195
+    "bpm_exact": 126.01,
+    "beat_phase": 0.0,
+    "energy": 8
   },
   {
     "slug": "modularer-filterzug",
@@ -156,7 +170,7 @@
     "genre": "Modular Techno / Hypnotic",
     "genre_tag": "Modular Techno",
     "bpm": 124,
-    "key": "Hypnotic",
+    "key": "2A",
     "mood_en": "Rolling modular filter sweeps, interlocking analog sequences & hypnotic late-night club pulse.",
     "mood_de": "Rollende modulare Filter-Sweeps, verzahnte Analog-Sequenzen & hypnotischer Late-Night-Club-Puls.",
     "preview_url": "previews/modularer-filterzug.mp3",
@@ -166,13 +180,15 @@
     "youtube_url": "https://youtu.be/FwRg6ZLVBUU",
     "cues": [
       0.0,
-      15.52,
-      77.61,
-      138.25,
-      162.5
+      15.49,
+      46.46,
+      77.42,
+      108.39,
+      139.36
     ],
-    "bpm_exact": 123.69,
-    "beat_phase": 0.0
+    "bpm_exact": 124.0,
+    "beat_phase": 0.0,
+    "energy": 5
   },
   {
     "slug": "betonbrecher-134",
@@ -180,8 +196,8 @@
     "artist": "Subsonik × Steven (QuantenBeatz)",
     "genre": "Industrial Techno / Raw",
     "genre_tag": "Industrial Techno",
-    "bpm": 134,
-    "key": "Raw Industrial",
+    "bpm": 140,
+    "key": "2A",
     "mood_en": "Relentless 134 BPM warehouse kick, distorted industrial percussion & raw Berlin concrete energy.",
     "mood_de": "Kompromisslose 134-BPM-Warehouse-Kick, verzerrte Industrial-Percussion & rohe Beton-Energie.",
     "preview_url": "previews/betonbrecher-134.mp3",
@@ -190,14 +206,13 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-betonbrecher-134",
     "youtube_url": "https://youtu.be/hg8XZJcFDVQ",
     "cues": [
-      0.3,
-      26.96,
-      54.91,
-      136.61,
-      163.69
+      0.0,
+      27.43,
+      137.14
     ],
-    "bpm_exact": 139.54,
-    "beat_phase": 0.3
+    "bpm_exact": 140.0,
+    "beat_phase": 0.0,
+    "energy": 7
   },
   {
     "slug": "asymmetrischer-impuls",
@@ -205,8 +220,8 @@
     "artist": "Subsonik × Steven (QuantenBeatz)",
     "genre": "Experimental Techno / Polyrhythmic",
     "genre_tag": "Experimental Techno",
-    "bpm": 134,
-    "key": "Polyrhythmic",
+    "bpm": 136,
+    "key": "6A",
     "mood_en": "Off-grid polyrhythmic impulses, razor-sharp modular clicks & driving hypnotic tension.",
     "mood_de": "Asymmetrische polyrhythmische Impulse, rasiermesserscharfe Modular-Clicks & treibende Spannung.",
     "preview_url": "previews/asymmetrischer-impuls.mp3",
@@ -215,14 +230,17 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-asymmetrischer-impuls",
     "youtube_url": "https://youtu.be/Qj5SYQ_pbFM",
     "cues": [
-      0.15,
-      31.17,
-      60.38,
-      131.39,
-      160.6
+      5.19,
+      19.3,
+      33.42,
+      61.66,
+      89.89,
+      104.01,
+      132.25
     ],
-    "bpm_exact": 133.5,
-    "beat_phase": 0.155
+    "bpm_exact": 136.0,
+    "beat_phase": 0.337,
+    "energy": 6
   },
   {
     "slug": "raumaufloesung-122",
@@ -230,8 +248,8 @@
     "artist": "Subsonik × Steven (QuantenBeatz)",
     "genre": "Minimal Dub Techno / Atmospheric",
     "genre_tag": "Minimal Dub",
-    "bpm": 122,
-    "key": "Minimal Deep",
+    "bpm": 102,
+    "key": "9A",
     "mood_en": "122 BPM spatial dissolution: minimalist dub chords melting into endless dark cathedral reverb.",
     "mood_de": "122-BPM-Raumauflösung: minimalistische Dub-Chords, die in endlosem Kathedralen-Hall aufgehen.",
     "preview_url": "previews/raumaufloesung-122.mp3",
@@ -240,14 +258,16 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-raumaufloesung-122",
     "youtube_url": "https://youtu.be/onD5gKgipbU",
     "cues": [
-      0.04,
-      23.98,
-      50.35,
-      83.57,
-      115.32
+      0.77,
+      19.67,
+      57.46,
+      95.26,
+      114.15,
+      133.05
     ],
-    "bpm_exact": 122.83,
-    "beat_phase": 0.04
+    "bpm_exact": 101.6,
+    "beat_phase": 0.179,
+    "energy": 5
   },
   {
     "slug": "granularer-abgrund",
@@ -255,8 +275,8 @@
     "artist": "Subsonik × Steven (QuantenBeatz)",
     "genre": "Dark Ambient Techno / Granular",
     "genre_tag": "Dark Techno",
-    "bpm": 127,
-    "key": "Dark Granular",
+    "bpm": 152,
+    "key": "2A",
     "mood_en": "Granular sound clouds, deep tectonic sub-rumbles & shadowy nocturnal techno architecture.",
     "mood_de": "Granulare Klangwolken, tiefes tektonisches Sub-Grollen & dunkle nächtliche Techno-Architektur.",
     "preview_url": "previews/granularer-abgrund.mp3",
@@ -265,14 +285,16 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-granularer-abgrund",
     "youtube_url": "https://youtu.be/8i1MFZ3g5hI",
     "cues": [
-      0.48,
-      27.48,
-      89.28,
-      118.41,
-      148.95
+      0.04,
+      27.99,
+      40.58,
+      53.18,
+      90.96,
+      116.16
     ],
-    "bpm_exact": 84.46,
-    "beat_phase": 0.48
+    "bpm_exact": 152.43,
+    "beat_phase": 0.04,
+    "energy": 5
   },
   {
     "slug": "subterrane-tiefenbohrung",
@@ -281,7 +303,7 @@
     "genre": "Deep Sub Techno / Underground",
     "genre_tag": "Deep Techno",
     "bpm": 120,
-    "key": "Sub Bass",
+    "key": "9A",
     "mood_en": "120 BPM subterranean drill: cavernous sub-bass pressure, metallic echoes & pure underground focus.",
     "mood_de": "120-BPM-Tiefenbohrung: höhlenartiger Sub-Bass-Druck, metallische Echos & purer Underground-Fokus.",
     "preview_url": "previews/subterrane-tiefenbohrung.mp3",
@@ -290,14 +312,13 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-subterrane-tiefenbohrung",
     "youtube_url": "https://youtu.be/mFgZmKtfQ5A",
     "cues": [
-      7.02,
-      22.93,
-      69.16,
-      87.06,
-      151.7
+      0.13,
+      24.13,
+      88.13
     ],
-    "bpm_exact": 120.68,
-    "beat_phase": 0.055
+    "bpm_exact": 120.0,
+    "beat_phase": 0.13,
+    "energy": 6
   },
   {
     "slug": "mashup-high-energy-x-acid-reactor",

@@ -1087,7 +1087,7 @@
         if (activeCat === "specials" && !item.gift) return false;
         if (activeGenre !== "ALL" && item.genre_tag !== activeGenre) return false;
         if (!q) return true;
-        return `${item.title} ${item.genre} ${item.bpm} ${item.key} ${item.mood_en} ${item.mood_de}`.toLowerCase().includes(q);
+        return `${item.title} ${item.genre} ${item.bpm} ${item.key} ${item.energy ? "e" + item.energy : ""} ${item.mood_en} ${item.mood_de}`.toLowerCase().includes(q);
       });
       const unit = activeCat === "mashups" ? "MASHUPS" : (activeCat === "specials" ? "SPECIALS" : I18N[lang].tracks);
       document.getElementById("trackCount").textContent =
@@ -1101,13 +1101,14 @@
         const badge = item.gift
           ? `<span class="row-badge gift">${item.gift.badge || "GIFT"}</span>`
           : (item.mashup ? `<span class="row-badge">MASHUP</span>` : "");
+        const energyStr = item.energy ? ` · E${item.energy}` : "";
         li.innerHTML = `
           <span class="row-num">${String(idx + 1).padStart(2, "0")}</span>
           <div>
             <div class="row-title">${item.title}${badge}</div>
-            <div class="row-sub">${item.genre} · ${item.key}</div>
+            <div class="row-sub">${item.genre}</div>
           </div>
-          <div class="row-bpm">${item.bpm} BPM</div>
+          <div class="row-bpm">${item.bpm} BPM<div class="row-sub">${item.key}${energyStr}</div></div>
         `;
         li.onclick = () => selectTrack(item, true);
         ul.appendChild(li);
