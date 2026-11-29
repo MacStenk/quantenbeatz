@@ -348,7 +348,7 @@
     "genre": "Melodic Electro / Progressive Trance",
     "genre_tag": "Melodic Electro",
     "bpm": 126,
-    "key": "Ab major",
+    "key": "1A",
     "mood_en": "7-minute cinematic electro journey with sparkling synth arps, heavy festival bass drops & celestial breakdowns.",
     "mood_de": "7-minütige cineastische Electro-Reise mit funkelnden Synth-Arps, wuchtigen Bass-Drops & sphärischen Breakdowns.",
     "preview_url": "previews/shades-of-darkness.mp3",
@@ -357,15 +357,18 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-shades-of-darkness",
     "youtube_url": "https://www.youtube.com/@quantenbeatz",
     "cues": [
-      0.24,
-      126.02,
-      175.27,
-      203.97,
-      289.1,
-      349.35
+      0.03,
+      15.27,
+      45.74,
+      60.98,
+      91.46,
+      205.74,
+      289.55,
+      350.5
     ],
-    "bpm_exact": 125.46,
-    "beat_phase": 0.239
+    "bpm_exact": 126.0,
+    "beat_phase": 0.03,
+    "energy": 6
   },
   {
     "slug": "acid-reactor",
@@ -374,7 +377,7 @@
     "genre": "Hard Acid Techno / Industrial Rave",
     "genre_tag": "Acid Techno",
     "bpm": 145,
-    "key": "C minor",
+    "key": "6A",
     "mood_en": "Relentless 145 BPM hard techno kick, screaming 303 acid riffs & pure Berlin rave energy.",
     "mood_de": "Kompromisslose 145-BPM-Hard-Techno-Kick, schreiende 303-Acid-Lines & pure Berliner Rave-Energie.",
     "preview_url": "previews/acid-reactor.mp3",
@@ -383,14 +386,17 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-acid-reactor",
     "youtube_url": "https://www.youtube.com/@quantenbeatz",
     "cues": [
-      0.09,
-      53.04,
-      105.17,
-      131.85,
-      158.52
+      0.05,
+      26.54,
+      39.78,
+      53.02,
+      79.5,
+      105.99,
+      132.47
     ],
-    "bpm_exact": 146.18,
-    "beat_phase": 0.09
+    "bpm_exact": 145.0,
+    "beat_phase": 0.05,
+    "energy": 7
   },
   {
     "slug": "neural-override",
@@ -399,7 +405,7 @@
     "genre": "Psy-Techno / Peak-Time Acid",
     "genre_tag": "Acid Techno",
     "bpm": 128,
-    "key": "C minor",
+    "key": "4A",
     "mood_en": "Rolling psy-techno bassline, hypnotic 303 acid squelches & explosive peak-time drops.",
     "mood_de": "Rollende Psy-Techno-Bassline, hypnotische 303-Acid-Lines & explosive Peak-Time-Drops.",
     "preview_url": "previews/neural-override.mp3",
@@ -408,14 +414,18 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-neural-override",
     "youtube_url": "https://www.youtube.com/@quantenbeatz",
     "cues": [
-      0.04,
-      29.18,
-      59.73,
-      119.88,
-      163.59
+      0.03,
+      15.03,
+      30.03,
+      60.03,
+      75.03,
+      90.03,
+      105.03,
+      120.03
     ],
-    "bpm_exact": 127.67,
-    "beat_phase": 0.04
+    "bpm_exact": 128.0,
+    "beat_phase": 0.03,
+    "energy": 5
   },
   {
     "slug": "reward-hack-intro",
@@ -424,7 +434,7 @@
     "genre": "Dark Techno / Driving Electronic",
     "genre_tag": "Dark Techno",
     "bpm": 130,
-    "key": "D minor",
+    "key": "2A",
     "mood_en": "Driving, fast-paced, digital, hypnotic — ideal for tech & AI shorts.",
     "mood_de": "Treibend, rasant, digital, hypnotisch — ideal für Tech- & KI-Shorts.",
     "preview_url": "previews/reward-hack-intro.mp3",
@@ -433,14 +443,18 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-reward-hack-intro",
     "youtube_url": "https://youtu.be/cbLMZ1GW4bw",
     "cues": [
-      0.17,
-      29.0,
-      53.18,
-      122.46,
-      162.45
+      0.01,
+      14.78,
+      29.55,
+      59.09,
+      88.63,
+      118.16,
+      132.93,
+      147.7
     ],
-    "bpm_exact": 129.03,
-    "beat_phase": 0.165
+    "bpm_exact": 130.0,
+    "beat_phase": 0.01,
+    "energy": 7
   },
   {
     "slug": "network-cascade",
@@ -448,8 +462,8 @@
     "artist": "QuantenBeatz",
     "genre": "Minimal Techno / Cyber Thriller",
     "genre_tag": "Minimal Techno",
-    "bpm": 134,
-    "key": "F# minor",
+    "bpm": 130,
+    "key": "2A",
     "mood_en": "Urgent pulsing bassline & fast digital synth arp for high-tension stories.",
     "mood_de": "Pulsierender Bass & schneller Digital-Arp für packende IT- & Thriller-Stories.",
     "preview_url": "previews/network-cascade.mp3",
@@ -458,14 +472,17 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-network-cascade",
     "youtube_url": "https://youtu.be/_itD4awt6D0",
     "cues": [
-      0.27,
-      27.49,
-      86.08,
-      144.22,
-      161.29
+      0.0,
+      15.69,
+      28.62,
+      58.16,
+      87.7,
+      117.24,
+      139.39
     ],
-    "bpm_exact": 130.05,
-    "beat_phase": 0.271
+    "bpm_exact": 129.99,
+    "beat_phase": 0.0,
+    "energy": 7
   },
   {
     "slug": "digital-lockout",
@@ -473,8 +490,8 @@
     "artist": "QuantenBeatz",
     "genre": "Futuristic Tech Techno",
     "genre_tag": "Tech Techno",
-    "bpm": 128,
-    "key": "C minor",
+    "bpm": 126,
+    "key": "2A",
     "mood_en": "Sharp digital arp, punchy low-end bass & mysterious atmosphere.",
     "mood_de": "Scharfer Digital-Arp, druckvoller Bass & mysteriöse Atmosphäre.",
     "preview_url": "previews/digital-lockout.mp3",
@@ -483,14 +500,16 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-digital-lockout",
     "youtube_url": "https://youtu.be/fY_GUFTKTyo",
     "cues": [
-      0.07,
-      23.06,
-      55.38,
-      106.37,
-      137.25
+      0.01,
+      22.87,
+      38.11,
+      53.35,
+      83.83,
+      99.07
     ],
-    "bpm_exact": 83.54,
-    "beat_phase": 0.075
+    "bpm_exact": 125.99,
+    "beat_phase": 0.01,
+    "energy": 8
   },
   {
     "slug": "glitch-overdrive",
@@ -498,8 +517,8 @@
     "artist": "QuantenBeatz",
     "genre": "Industrial Glitch Techno / Cyberpunk",
     "genre_tag": "Industrial",
-    "bpm": 132,
-    "key": "F# minor",
+    "bpm": 130,
+    "key": "6A",
     "mood_en": "Aggressive distorted bassline, glitchy cyberpunk synths & high energy.",
     "mood_de": "Verzerrter Bass, glitchige Cyberpunk-Synths & volle Energie.",
     "preview_url": "previews/glitch-overdrive.mp3",
@@ -508,14 +527,18 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-glitch-overdrive",
     "youtube_url": "https://youtu.be/MFt5qXZZrys",
     "cues": [
-      0.1,
-      14.88,
-      70.31,
-      105.41,
-      161.31
+      5.08,
+      20.31,
+      27.7,
+      57.23,
+      72.0,
+      101.54,
+      116.31,
+      131.08
     ],
-    "bpm_exact": 129.89,
-    "beat_phase": 0.095
+    "bpm_exact": 130.0,
+    "beat_phase": 0.003,
+    "energy": 7
   },
   {
     "slug": "alarm-protocol",
@@ -523,8 +546,8 @@
     "artist": "QuantenBeatz",
     "genre": "Heavy Dark Industrial Techno",
     "genre_tag": "Industrial",
-    "bpm": 136,
-    "key": "E minor",
+    "bpm": 138,
+    "key": "2A",
     "mood_en": "Heavy distorted 808 bass, alarm synth textures & relentless tension.",
     "mood_de": "Schwerer 808-Bass, Alarm-Synth-Texturen & maximale Spannung.",
     "preview_url": "previews/alarm-protocol.mp3",
@@ -533,14 +556,18 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-alarm-protocol",
     "youtube_url": "https://youtu.be/CyeXV6lR5AI",
     "cues": [
-      0.91,
-      28.39,
-      83.36,
-      111.25,
-      129.71
+      0.86,
+      14.77,
+      28.68,
+      56.51,
+      84.34,
+      98.25,
+      112.16,
+      126.08
     ],
-    "bpm_exact": 146.27,
-    "beat_phase": 0.085
+    "bpm_exact": 138.0,
+    "beat_phase": 0.425,
+    "energy": 6
   },
   {
     "slug": "cipher-pulse",
@@ -549,7 +576,7 @@
     "genre": "Futuristic Tech Techno",
     "genre_tag": "Tech Techno",
     "bpm": 128,
-    "key": "G minor",
+    "key": "12A",
     "mood_en": "Dark electronic pulse, crisp percussion & hypnotic cyber atmosphere.",
     "mood_de": "Dunkler Elektro-Pulse, präzise Percussion & hypnotische Cyber-Atmosphäre.",
     "preview_url": "previews/cipher-pulse.mp3",
@@ -558,14 +585,18 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-cipher-pulse",
     "youtube_url": "https://youtu.be/ywId3MQzekU",
     "cues": [
-      0.04,
-      30.11,
-      59.72,
-      120.33,
-      144.3
+      0.0,
+      15.0,
+      30.0,
+      60.01,
+      90.01,
+      105.01,
+      120.01,
+      150.01
     ],
-    "bpm_exact": 127.69,
-    "beat_phase": 0.04
+    "bpm_exact": 127.99,
+    "beat_phase": 0.0,
+    "energy": 7
   },
   {
     "slug": "deep-horizon-intro-score",
@@ -573,8 +604,8 @@
     "artist": "QuantenBeatz",
     "genre": "Cinematic Ambient / Sci-Fi Score",
     "genre_tag": "Ambient Score",
-    "bpm": 90,
-    "key": "D minor",
+    "bpm": 80,
+    "key": "7A",
     "mood_en": "Deep atmospheric synth pads & cinematic tension — ideal for AI & science documentary intros.",
     "mood_de": "Tiefe atmosphärische Synth-Flächen & ruhige Kino-Spannung für KI- und Wissens-Dokus.",
     "preview_url": "previews/deep-horizon-intro-score.mp3",
@@ -583,14 +614,16 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-deep-horizon-intro-score",
     "youtube_url": "https://www.youtube.com/@quantenbeatz",
     "cues": [
-      0.25,
-      23.51,
-      71.91,
-      144.7,
-      167.58
+      0.0,
+      24.0,
+      48.0,
+      72.01,
+      120.01,
+      144.01
     ],
-    "bpm_exact": 159.92,
-    "beat_phase": 0.25
+    "bpm_exact": 80.0,
+    "beat_phase": 0.0,
+    "energy": 4
   },
   {
     "slug": "echoes-of-humanity",
@@ -598,8 +631,8 @@
     "artist": "QuantenBeatz",
     "genre": "Cinematic Ambient / Emotional Documentary",
     "genre_tag": "Ambient Score",
-    "bpm": 85,
-    "key": "A minor",
+    "bpm": 146,
+    "key": "6A",
     "mood_en": "Warm, reflective, emotional ambient score for stories about consciousness & humanity.",
     "mood_de": "Warmer, nachdenklicher Ambient-Score für Geschichten über Bewusstsein und Menschlichkeit.",
     "preview_url": "previews/echoes-of-humanity.mp3",
@@ -608,13 +641,15 @@
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-echoes-of-humanity",
     "youtube_url": "https://www.youtube.com/@quantenbeatz",
     "cues": [
-      0.35,
-      26.26,
-      40.7,
-      64.01,
-      105.46
+      1.65,
+      27.54,
+      40.69,
+      66.99,
+      80.14,
+      145.89
     ],
-    "bpm_exact": 162.12,
-    "beat_phase": 0.355
+    "bpm_exact": 146.01,
+    "beat_phase": 0.006,
+    "energy": 3
   }
 ]

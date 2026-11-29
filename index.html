@@ -1206,7 +1206,8 @@
     function updateDeck(item) {
       const t = I18N[lang];
       document.getElementById("deckTitle").textContent = item.title;
-      document.getElementById("deckMeta").textContent = `${item.genre} · ${item.bpm} BPM · ${item.key}`;
+      const eTxt = item.energy ? ` · E${item.energy}` : "";
+      document.getElementById("deckMeta").textContent = `${item.genre} · ${item.bpm} BPM · ${item.key}${eTxt}`;
       document.getElementById("deckMood").textContent = lang === "de" ? (item.mood_de || item.mood_en) : (item.mood_en || item.mood_de);
       renderRecipe(item);
       renderGift(item);
