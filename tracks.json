@@ -1,5 +1,31 @@
 [
   {
+    "slug": "gta-secret-rules-background",
+    "title": "GTA Secret Rules Background",
+    "artist": "QuantenBeatz",
+    "genre": "Dark Synth / Gaming Background",
+    "genre_tag": "Gaming Synth",
+    "bpm": 146,
+    "bpm_exact": 146.25,
+    "beat_phase": 0.33,
+    "key": "Dark Minor",
+    "mood_en": "Atmospheric dark synth & pulsing gaming score built for YouTube commentary, lore videos & late-night streams.",
+    "mood_de": "Atmosphärischer Dark-Synth & treibender Gaming-Score für YouTube-Kommentare, Lore-Videos & Late-Night-Streams.",
+    "preview_url": "previews/gta-secret-rules-background.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-gta-secret-rules-background/gta-secret-rules-background.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-gta-secret-rules-background/gta-secret-rules-background.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-gta-secret-rules-background",
+    "youtube_url": "https://youtu.be/g117o4gK4Uc",
+    "cues": [
+      0.33,
+      14.69,
+      37.66,
+      75.41,
+      111.51
+    ],
+    "added": "2026-11-29"
+  },
+  {
     "slug": "resonanz-der-36-jahre-part-3",
     "title": "Resonanz der 36 Jahre (Part 3)",
     "artist": "Subsonik × Steven (QuantenBeatz)",
@@ -50,32 +76,8 @@
     ],
     "bpm_exact": 123.99,
     "beat_phase": 0.0,
-    "energy": 8
-  },
-  {
-    "slug": "gta-secret-rules-background",
-    "title": "GTA Secret Rules Background",
-    "artist": "QuantenBeatz",
-    "genre": "Dark Synth / Gaming Background",
-    "genre_tag": "Gaming Synth",
-    "bpm": 146,
-    "bpm_exact": 146.25,
-    "beat_phase": 0.33,
-    "key": "Dark Minor",
-    "mood_en": "Atmospheric dark synth & pulsing gaming score built for YouTube commentary, lore videos & late-night streams.",
-    "mood_de": "Atmosphärischer Dark-Synth & treibender Gaming-Score für YouTube-Kommentare, Lore-Videos & Late-Night-Streams.",
-    "preview_url": "previews/gta-secret-rules-background.mp3",
-    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-gta-secret-rules-background/gta-secret-rules-background.mp3",
-    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-gta-secret-rules-background/gta-secret-rules-background.wav",
-    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-gta-secret-rules-background",
-    "youtube_url": "https://youtu.be/g117o4gK4Uc",
-    "cues": [
-      0.33,
-      14.69,
-      37.66,
-      75.41,
-      111.51
-    ]
+    "energy": 8,
+    "added": "2026-11-24"
   },
   {
     "slug": "resonanz-der-36-jahre",
@@ -102,7 +104,8 @@
     ],
     "bpm_exact": 124.0,
     "beat_phase": 0.0,
-    "energy": 8
+    "energy": 8,
+    "added": "2026-11-24"
   },
   {
     "slug": "traenen-der-freude",
@@ -130,7 +133,8 @@
     ],
     "bpm_exact": 128.0,
     "beat_phase": 0.021,
-    "energy": 6
+    "energy": 6,
+    "added": "2026-11-24"
   },
   {
     "slug": "traenen-der-freude-take-2",
@@ -157,7 +161,8 @@
     ],
     "bpm_exact": 126.0,
     "beat_phase": 0.0,
-    "energy": 6
+    "energy": 6,
+    "added": "2026-11-24"
   },
   {
     "slug": "federhall-und-tiefenstrom",
@@ -186,7 +191,8 @@
     ],
     "bpm_exact": 126.01,
     "beat_phase": 0.0,
-    "energy": 8
+    "energy": 8,
+    "added": "2026-11-24"
   },
   {
     "slug": "modularer-filterzug",
@@ -213,7 +219,8 @@
     ],
     "bpm_exact": 124.0,
     "beat_phase": 0.0,
-    "energy": 5
+    "energy": 5,
+    "added": "2026-11-24"
   },
   {
     "slug": "betonbrecher-134",
@@ -237,7 +244,8 @@
     ],
     "bpm_exact": 140.0,
     "beat_phase": 0.0,
-    "energy": 7
+    "energy": 7,
+    "added": "2026-11-24"
   },
   {
     "slug": "asymmetrischer-impuls",
@@ -265,7 +273,8 @@
     ],
     "bpm_exact": 136.0,
     "beat_phase": 0.337,
-    "energy": 6
+    "energy": 6,
+    "added": "2026-11-24"
   },
   {
     "slug": "raumaufloesung-122",
@@ -292,7 +301,8 @@
     ],
     "bpm_exact": 101.6,
     "beat_phase": 0.179,
-    "energy": 5
+    "energy": 5,
+    "added": "2026-11-24"
   },
   {
     "slug": "granularer-abgrund",
@@ -319,7 +329,8 @@
     ],
     "bpm_exact": 152.43,
     "beat_phase": 0.04,
-    "energy": 5
+    "energy": 5,
+    "added": "2026-11-24"
   },
   {
     "slug": "subterrane-tiefenbohrung",
@@ -343,7 +354,8 @@
     ],
     "bpm_exact": 120.0,
     "beat_phase": 0.13,
-    "energy": 6
+    "energy": 6,
+    "added": "2026-11-24"
   },
   {
     "slug": "mashup-high-energy-x-acid-reactor",
@@ -385,7 +397,8 @@
       22.92
     ],
     "bpm_exact": 126.0,
-    "beat_phase": 0.065
+    "beat_phase": 0.065,
+    "added": "2026-11-22"
   },
   {
     "slug": "shades-of-darkness",
@@ -414,7 +427,8 @@
     ],
     "bpm_exact": 126.0,
     "beat_phase": 0.03,
-    "energy": 6
+    "energy": 6,
+    "added": "2026-11-22"
   },
   {
     "slug": "acid-reactor",
@@ -442,7 +456,8 @@
     ],
     "bpm_exact": 145.0,
     "beat_phase": 0.05,
-    "energy": 7
+    "energy": 7,
+    "added": "2026-11-22"
   },
   {
     "slug": "neural-override",
@@ -471,7 +486,8 @@
     ],
     "bpm_exact": 128.0,
     "beat_phase": 0.03,
-    "energy": 5
+    "energy": 5,
+    "added": "2026-11-22"
   },
   {
     "slug": "reward-hack-intro",
@@ -500,7 +516,8 @@
     ],
     "bpm_exact": 130.0,
     "beat_phase": 0.01,
-    "energy": 7
+    "energy": 7,
+    "added": "2026-11-22"
   },
   {
     "slug": "network-cascade",
@@ -528,7 +545,8 @@
     ],
     "bpm_exact": 129.99,
     "beat_phase": 0.0,
-    "energy": 7
+    "energy": 7,
+    "added": "2026-11-22"
   },
   {
     "slug": "digital-lockout",
@@ -555,7 +573,8 @@
     ],
     "bpm_exact": 125.99,
     "beat_phase": 0.01,
-    "energy": 8
+    "energy": 8,
+    "added": "2026-11-22"
   },
   {
     "slug": "glitch-overdrive",
@@ -584,7 +603,8 @@
     ],
     "bpm_exact": 130.0,
     "beat_phase": 0.003,
-    "energy": 7
+    "energy": 7,
+    "added": "2026-11-22"
   },
   {
     "slug": "alarm-protocol",
@@ -613,7 +633,8 @@
     ],
     "bpm_exact": 138.0,
     "beat_phase": 0.425,
-    "energy": 6
+    "energy": 6,
+    "added": "2026-11-22"
   },
   {
     "slug": "cipher-pulse",
@@ -642,7 +663,8 @@
     ],
     "bpm_exact": 127.99,
     "beat_phase": 0.0,
-    "energy": 7
+    "energy": 7,
+    "added": "2026-11-22"
   },
   {
     "slug": "deep-horizon-intro-score",
@@ -669,7 +691,8 @@
     ],
     "bpm_exact": 80.0,
     "beat_phase": 0.0,
-    "energy": 4
+    "energy": 4,
+    "added": "2026-11-22"
   },
   {
     "slug": "echoes-of-humanity",
@@ -696,6 +719,7 @@
     ],
     "bpm_exact": 146.01,
     "beat_phase": 0.006,
-    "energy": 3
+    "energy": 3,
+    "added": "2026-11-22"
   }
 ]

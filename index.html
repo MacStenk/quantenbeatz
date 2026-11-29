@@ -270,6 +270,7 @@
     .gift-story p { margin: 0 0 10px; }
     .gift-story p:last-child { margin-bottom: 0; font-style: italic; color: #fff; }
     .row-badge.gift { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+    .row-badge.new { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
 
     /* Right: Futuristic Quantum Index (Clean, Airy, Progressive) */
     .index-col { display: flex; flex-direction: column; min-height: 0; }
@@ -1077,6 +1078,23 @@
       });
     }
 
+    function isNewTrack(item) {
+      if (!item || !item.added) return false;
+      const ts = Date.parse(item.added + "T00:00:00");
+      if (!isFinite(ts)) return false;
+      const ageDays = (Date.now() - ts) / 86400000;
+      return ageDays >= -1 && ageDays <= 7;
+    }
+
+    function fmtAdded(iso) {
+      if (!iso) return "";
+      const parts = iso.split("-");
+      if (parts.length !== 3) return iso;
+      if (lang === "de") return `${parts[2]}.${parts[1]}.`;
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${months[Math.max(0, parseInt(parts[1], 10) - 1)]} ${parseInt(parts[2], 10)}`;
+    }
+
     function renderList() {
       renderCatTabs();
       const q = document.getElementById("search").value.trim().toLowerCase();
@@ -1087,7 +1105,7 @@
         if (activeCat === "specials" && !item.gift) return false;
         if (activeGenre !== "ALL" && item.genre_tag !== activeGenre) return false;
         if (!q) return true;
-        return `${item.title} ${item.genre} ${item.bpm} ${item.key} ${item.energy ? "e" + item.energy : ""} ${item.mood_en} ${item.mood_de}`.toLowerCase().includes(q);
+        return `${item.title} ${item.genre} ${item.bpm} ${item.key} ${item.energy ? "e" + item.energy : ""} ${item.added || ""} ${item.mood_en} ${item.mood_de}`.toLowerCase().includes(q);
       });
       const unit = activeCat === "mashups" ? "MASHUPS" : (activeCat === "specials" ? "SPECIALS" : I18N[lang].tracks);
       document.getElementById("trackCount").textContent =
@@ -1098,15 +1116,19 @@
       filteredTracks.forEach((item, idx) => {
         const li = document.createElement("li");
         li.className = "track-row" + (activeTrack && activeTrack.slug === item.slug ? " active" : "");
-        const badge = item.gift
+        const newBadge = isNewTrack(item)
+          ? `<span class="row-badge new">${lang === "de" ? "NEU" : "NEW"}</span>`
+          : "";
+        const typeBadge = item.gift
           ? `<span class="row-badge gift">${item.gift.badge || "GIFT"}</span>`
           : (item.mashup ? `<span class="row-badge">MASHUP</span>` : "");
         const energyStr = item.energy ? ` · E${item.energy}` : "";
+        const dateStr = item.added ? ` · ${fmtAdded(item.added)}` : "";
         li.innerHTML = `
           <span class="row-num">${String(idx + 1).padStart(2, "0")}</span>
           <div>
-            <div class="row-title">${item.title}${badge}</div>
-            <div class="row-sub">${item.genre}</div>
+            <div class="row-title">${item.title}${newBadge}${typeBadge}</div>
+            <div class="row-sub">${item.genre}${dateStr}</div>
           </div>
           <div class="row-bpm">${item.bpm} BPM<div class="row-sub">${item.key}${energyStr}</div></div>
         `;
