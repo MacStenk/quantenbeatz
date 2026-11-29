@@ -84,7 +84,7 @@
     /* Central Quantum Stage */
     .stage {
       flex: 1; display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px;
-      align-items: center; padding: 38px 0 24px;
+      align-items: start; padding: 28px 0 18px;
     }
     @media (max-width: 860px) {
       .stage { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
@@ -249,7 +249,7 @@
       margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
       font-family: var(--mono); font-size: 11px; letter-spacing: 2.5px; color: var(--fg-dim); text-transform: uppercase;
     }
-    .cat-tabs { display: inline-flex; gap: 6px; }
+    .cat-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; }
     .cat-tab {
       background: transparent; color: var(--fg-dim); border: 1px solid var(--line);
       border-radius: 999px; padding: 4px 11px; font-family: var(--mono); font-size: 10px;
@@ -262,24 +262,40 @@
       border: 1px solid rgba(255,255,255,0.35); font-family: var(--mono); font-size: 9px;
       letter-spacing: 1.4px; color: rgba(255,255,255,0.85); vertical-align: middle;
     }
-    .track-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+    .track-list-wrap { position: relative; }
+    .track-list-wrap::after {
+      content: ""; position: absolute; left: 0; right: 6px; bottom: 0; height: 42px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.92));
+    }
+    .track-list {
+      list-style: none; margin: 0; padding: 0 6px 32px 0;
+      display: flex; flex-direction: column;
+      max-height: 540px; overflow-y: auto;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.22) transparent;
+    }
+    .track-list::-webkit-scrollbar { width: 4px; }
+    .track-list::-webkit-scrollbar-track { background: transparent; }
+    .track-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 999px; }
+    .track-list::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.5); }
+    @media (max-width: 860px) { .track-list { max-height: 400px; } }
     .track-row {
-      display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 14px;
-      padding: 16px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px;
+      padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,0.08);
       cursor: pointer; transition: background .2s, padding-left .22s cubic-bezier(.22,1,.36,1), border-color .2s;
       position: relative;
     }
-    .track-row:hover { background: rgba(255,255,255,0.04); padding-left: 20px; }
+    .track-row:hover { background: rgba(255,255,255,0.04); padding-left: 18px; }
     .track-row.active {
-      background: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.38); padding-left: 22px;
+      background: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.38); padding-left: 20px;
     }
     .track-row.active::before {
       content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 2px;
       background: #fff; box-shadow: 0 0 12px #fff;
     }
-    .row-num { font-family: var(--mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 1px; }
-    .row-title { font-size: 16px; font-weight: 600; letter-spacing: 0.5px; }
-    .row-sub { font-family: var(--mono); font-size: 11px; color: var(--fg-dim); margin-top: 3px; letter-spacing: 1px; }
+    .row-num { font-family: var(--mono); font-size: 10.5px; color: var(--fg-dim); letter-spacing: 1px; }
+    .row-title { font-size: 14.5px; font-weight: 600; letter-spacing: 0.4px; }
+    .row-sub { font-family: var(--mono); font-size: 10.5px; color: var(--fg-dim); margin-top: 2px; letter-spacing: 0.9px; }
     .row-bpm { font-family: var(--mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 1.5px; text-align: right; }
     .track-row.active .row-num, .track-row.active .row-bpm { color: #fff; }
 
@@ -466,7 +482,9 @@
           <div id="catTabs" class="cat-tabs"></div>
           <span id="trackCount">00 TRACKS</span>
         </div>
-        <ul id="trackList" class="track-list"></ul>
+        <div class="track-list-wrap">
+          <ul id="trackList" class="track-list"></ul>
+        </div>
       </section>
     </main>
 
@@ -841,14 +859,17 @@
     }
 
     let activeCat = "all";
+    const isFlowTrack = (x) => (x.artist || "").toLowerCase().includes("subsonik");
     function renderCatTabs() {
       const box = document.getElementById("catTabs");
-      const nTracks = allTracks.filter(x => !x.mashup && !x.gift).length;
+      const nFlow = allTracks.filter(x => isFlowTrack(x)).length;
+      const nClub = allTracks.filter(x => !isFlowTrack(x) && !x.mashup && !x.gift).length;
       const nMash = allTracks.filter(x => !!x.mashup).length;
       const nGifts = allTracks.filter(x => !!x.gift).length;
       const tabs = [
         { id: "all", label: (lang === "de" ? "ALLE" : "ALL") + ` (${allTracks.length})` },
-        { id: "tracks", label: `TRACKS (${nTracks})` },
+        { id: "flow", label: `FLOW SESSION (${nFlow})` },
+        { id: "club", label: `CLUB & TECHNO (${nClub})` },
         { id: "mashups", label: `MASHUPS (${nMash})` }
       ];
       if (nGifts > 0) tabs.push({ id: "specials", label: `SPECIALS (${nGifts})` });
@@ -867,7 +888,8 @@
       renderCatTabs();
       const q = document.getElementById("search").value.trim().toLowerCase();
       filteredTracks = allTracks.filter(item => {
-        if (activeCat === "tracks" && (item.mashup || item.gift)) return false;
+        if (activeCat === "flow" && !isFlowTrack(item)) return false;
+        if (activeCat === "club" && (isFlowTrack(item) || item.mashup || item.gift)) return false;
         if (activeCat === "mashups" && !item.mashup) return false;
         if (activeCat === "specials" && !item.gift) return false;
         if (activeGenre !== "ALL" && item.genre_tag !== activeGenre) return false;
