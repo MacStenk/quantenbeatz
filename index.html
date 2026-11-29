@@ -2080,7 +2080,7 @@
       }
     });
 
-    fetch("tracks.json")
+    fetch("tracks.json", { cache: "no-store" })
       .then(r => r.json())
       .then(data => {
         allTracks = data;
