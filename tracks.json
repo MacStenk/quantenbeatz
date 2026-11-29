@@ -37,7 +37,15 @@
         "From Prompt to Free Flow (Behind the Mix): The real breakthrough happened when Steven stopped giving tight instructions and said: \"You take it. Free choice.\" Through continuous audio inpainting and stem extending from Part 1 to Part 3 — asymmetric impulses, microscopic modulation sweeps and deep drops — the sound finally opened into a full anthem.",
         "A track born from goosebumps, turned-up speakers and honest emotion."
       ]
-    }
+    },
+    "cues": [
+      13.62,
+      154.91,
+      170.39,
+      185.88,
+      286.52,
+      344.59
+    ]
   },
   {
     "slug": "resonanz-der-36-jahre",
@@ -53,7 +61,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-resonanz-der-36-jahre/resonanz-der-36-jahre.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-resonanz-der-36-jahre/resonanz-der-36-jahre.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-resonanz-der-36-jahre",
-    "youtube_url": "https://youtu.be/9drZgCLft4I"
+    "youtube_url": "https://youtu.be/9drZgCLft4I",
+    "cues": [
+      9.75,
+      46.52,
+      92.97,
+      123.94,
+      152.97
+    ]
   },
   {
     "slug": "traenen-der-freude",
@@ -69,7 +84,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-traenen-der-freude/traenen-der-freude.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-traenen-der-freude/traenen-der-freude.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-traenen-der-freude",
-    "youtube_url": "https://youtu.be/D8uFiKpwiMY"
+    "youtube_url": "https://youtu.be/D8uFiKpwiMY",
+    "cues": [
+      5.74,
+      30.12,
+      75.12,
+      91.99,
+      153.87
+    ]
   },
   {
     "slug": "traenen-der-freude-take-2",
@@ -85,7 +107,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-traenen-der-freude-take-2/traenen-der-freude-take-2.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-traenen-der-freude-take-2/traenen-der-freude-take-2.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-traenen-der-freude-take-2",
-    "youtube_url": "https://youtu.be/b-D6imeO4pM"
+    "youtube_url": "https://youtu.be/b-D6imeO4pM",
+    "cues": [
+      0.08,
+      15.32,
+      30.56,
+      61.03,
+      152.46
+    ]
   },
   {
     "slug": "federhall-und-tiefenstrom",
@@ -101,7 +130,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-federhall-und-tiefenstrom/federhall-und-tiefenstrom.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-federhall-und-tiefenstrom/federhall-und-tiefenstrom.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-federhall-und-tiefenstrom",
-    "youtube_url": "https://youtu.be/_1mu-SbB4C8"
+    "youtube_url": "https://youtu.be/_1mu-SbB4C8",
+    "cues": [
+      0.33,
+      15.57,
+      30.8,
+      61.28,
+      137.47
+    ]
   },
   {
     "slug": "modularer-filterzug",
@@ -117,7 +153,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-modularer-filterzug/modularer-filterzug.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-modularer-filterzug/modularer-filterzug.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-modularer-filterzug",
-    "youtube_url": "https://youtu.be/FwRg6ZLVBUU"
+    "youtube_url": "https://youtu.be/FwRg6ZLVBUU",
+    "cues": [
+      0.03,
+      15.51,
+      77.45,
+      108.42,
+      139.39
+    ]
   },
   {
     "slug": "betonbrecher-134",
@@ -133,7 +176,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-betonbrecher-134/betonbrecher-134.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-betonbrecher-134/betonbrecher-134.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-betonbrecher-134",
-    "youtube_url": "https://youtu.be/hg8XZJcFDVQ"
+    "youtube_url": "https://youtu.be/hg8XZJcFDVQ",
+    "cues": [
+      0.17,
+      14.5,
+      28.83,
+      136.29,
+      159.57
+    ]
   },
   {
     "slug": "asymmetrischer-impuls",
@@ -149,7 +199,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-asymmetrischer-impuls/asymmetrischer-impuls.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-asymmetrischer-impuls/asymmetrischer-impuls.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-asymmetrischer-impuls",
-    "youtube_url": "https://youtu.be/Qj5SYQ_pbFM"
+    "youtube_url": "https://youtu.be/Qj5SYQ_pbFM",
+    "cues": [
+      0.09,
+      32.33,
+      57.4,
+      132.63,
+      161.28
+    ]
   },
   {
     "slug": "raumaufloesung-122",
@@ -165,7 +222,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-raumaufloesung-122/raumaufloesung-122.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-raumaufloesung-122/raumaufloesung-122.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-raumaufloesung-122",
-    "youtube_url": "https://youtu.be/onD5gKgipbU"
+    "youtube_url": "https://youtu.be/onD5gKgipbU",
+    "cues": [
+      0.1,
+      23.71,
+      55.18,
+      145.67,
+      165.35
+    ]
   },
   {
     "slug": "granularer-abgrund",
@@ -181,7 +245,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-granularer-abgrund/granularer-abgrund.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-granularer-abgrund/granularer-abgrund.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-granularer-abgrund",
-    "youtube_url": "https://youtu.be/8i1MFZ3g5hI"
+    "youtube_url": "https://youtu.be/8i1MFZ3g5hI",
+    "cues": [
+      0.33,
+      23.01,
+      91.04,
+      121.28,
+      164.74
+    ]
   },
   {
     "slug": "subterrane-tiefenbohrung",
@@ -197,7 +268,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-subterrane-tiefenbohrung/subterrane-tiefenbohrung.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-subterrane-tiefenbohrung/subterrane-tiefenbohrung.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-subterrane-tiefenbohrung",
-    "youtube_url": "https://youtu.be/mFgZmKtfQ5A"
+    "youtube_url": "https://youtu.be/mFgZmKtfQ5A",
+    "cues": [
+      6.21,
+      22.21,
+      56.21,
+      80.21,
+      152.21
+    ]
   },
   {
     "slug": "mashup-high-energy-x-acid-reactor",
@@ -231,7 +309,13 @@
         "loop": "0:53–1:19",
         "pitch": "+1 ST"
       }
-    }
+    },
+    "cues": [
+      0.1,
+      7.72,
+      15.34,
+      22.96
+    ]
   },
   {
     "slug": "shades-of-darkness",
@@ -247,7 +331,15 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-shades-of-darkness/shades-of-darkness.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-shades-of-darkness/shades-of-darkness.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-shades-of-darkness",
-    "youtube_url": "https://www.youtube.com/@quantenbeatz"
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.46,
+      91.88,
+      204.27,
+      274.74,
+      289.98,
+      419.5
+    ]
   },
   {
     "slug": "acid-reactor",
@@ -263,7 +355,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-acid-reactor/acid-reactor.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-acid-reactor/acid-reactor.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-acid-reactor",
-    "youtube_url": "https://www.youtube.com/@quantenbeatz"
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.14,
+      26.62,
+      53.11,
+      106.07,
+      155.73
+    ]
   },
   {
     "slug": "neural-override",
@@ -279,7 +378,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-neural-override/neural-override.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-neural-override/neural-override.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-neural-override",
-    "youtube_url": "https://www.youtube.com/@quantenbeatz"
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.09,
+      30.09,
+      60.09,
+      120.09,
+      150.09
+    ]
   },
   {
     "slug": "reward-hack-intro",
@@ -295,7 +401,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-reward-hack-intro/reward-hack-intro.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-reward-hack-intro/reward-hack-intro.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-reward-hack-intro",
-    "youtube_url": "https://youtu.be/cbLMZ1GW4bw"
+    "youtube_url": "https://youtu.be/cbLMZ1GW4bw",
+    "cues": [
+      0.4,
+      29.94,
+      89.02,
+      148.09,
+      162.86
+    ]
   },
   {
     "slug": "network-cascade",
@@ -311,7 +424,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-network-cascade/network-cascade.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-network-cascade/network-cascade.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-network-cascade",
-    "youtube_url": "https://youtu.be/_itD4awt6D0"
+    "youtube_url": "https://youtu.be/_itD4awt6D0",
+    "cues": [
+      0.27,
+      28.93,
+      86.24,
+      143.55,
+      159.67
+    ]
   },
   {
     "slug": "digital-lockout",
@@ -327,7 +447,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-digital-lockout/digital-lockout.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-digital-lockout/digital-lockout.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-digital-lockout",
-    "youtube_url": "https://youtu.be/fY_GUFTKTyo"
+    "youtube_url": "https://youtu.be/fY_GUFTKTyo",
+    "cues": [
+      0.25,
+      22.75,
+      82.75,
+      97.75,
+      135.25
+    ]
   },
   {
     "slug": "glitch-overdrive",
@@ -343,7 +470,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-glitch-overdrive/glitch-overdrive.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-glitch-overdrive/glitch-overdrive.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-glitch-overdrive",
-    "youtube_url": "https://youtu.be/MFt5qXZZrys"
+    "youtube_url": "https://youtu.be/MFt5qXZZrys",
+    "cues": [
+      0.2,
+      14.75,
+      58.38,
+      102.02,
+      160.2
+    ]
   },
   {
     "slug": "alarm-protocol",
@@ -359,7 +493,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-alarm-protocol/alarm-protocol.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-alarm-protocol/alarm-protocol.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-alarm-protocol",
-    "youtube_url": "https://youtu.be/CyeXV6lR5AI"
+    "youtube_url": "https://youtu.be/CyeXV6lR5AI",
+    "cues": [
+      0.42,
+      28.66,
+      56.89,
+      99.24,
+      155.72
+    ]
   },
   {
     "slug": "cipher-pulse",
@@ -375,7 +516,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-cipher-pulse/cipher-pulse.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-cipher-pulse/cipher-pulse.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-cipher-pulse",
-    "youtube_url": "https://youtu.be/ywId3MQzekU"
+    "youtube_url": "https://youtu.be/ywId3MQzekU",
+    "cues": [
+      0.13,
+      30.13,
+      90.13,
+      150.13,
+      165.13
+    ]
   },
   {
     "slug": "deep-horizon-intro-score",
@@ -391,7 +539,14 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-deep-horizon-intro-score/deep-horizon-intro-score.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-deep-horizon-intro-score/deep-horizon-intro-score.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-deep-horizon-intro-score",
-    "youtube_url": "https://www.youtube.com/@quantenbeatz"
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.02,
+      21.35,
+      74.69,
+      120.02,
+      149.35
+    ]
   },
   {
     "slug": "echoes-of-humanity",
@@ -407,6 +562,13 @@
     "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-echoes-of-humanity/echoes-of-humanity.mp3",
     "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-echoes-of-humanity/echoes-of-humanity.wav",
     "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-echoes-of-humanity",
-    "youtube_url": "https://www.youtube.com/@quantenbeatz"
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.48,
+      23.07,
+      62.59,
+      99.3,
+      155.77
+    ]
   }
 ]

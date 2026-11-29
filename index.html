@@ -127,10 +127,25 @@
     .scrub-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .loop-bar {
       display: none; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       font-family: var(--mono); font-size: 10px; letter-spacing: 1.4px; color: var(--fg-dim);
     }
     .loop-bar.show { display: flex; }
+    .cue-bar {
+      display: none; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
+      margin: 0 auto 12px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 1.4px; color: var(--fg-dim);
+    }
+    .cue-bar.show { display: flex; }
+    .cue-label { font-size: 9.5px; letter-spacing: 1.8px; color: var(--fg-dim); margin-right: 2px; }
+    .cue-chip {
+      background: transparent; color: var(--fg-dim); border: 1px solid var(--line);
+      border-radius: 999px; padding: 3px 9px; font-family: var(--mono); font-size: 9.5px;
+      letter-spacing: 1.1px; cursor: pointer; transition: .15s;
+    }
+    .cue-chip:hover { color: #fff; border-color: #fff; }
+    .cue-chip.current { color: #fff; border-color: rgba(255,255,255,0.6); }
+    .cue-chip.looped { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
     .loop-chip {
       background: transparent; color: var(--fg-dim); border: 1px solid var(--line);
       border-radius: 999px; padding: 3px 9px; font-family: var(--mono); font-size: 9.5px;
@@ -468,6 +483,8 @@
             </div>
             <div id="timeTxt" class="time-txt">0:00 / 0:00</div>
           </div>
+
+          <div id="cueBar" class="cue-bar"></div>
 
           <div id="loopBar" class="loop-bar">
             <span id="loopInfo" class="loop-info">BEAT-LOOP</span>
@@ -1149,6 +1166,41 @@
       box.classList.add("show");
     }
 
+    function renderCueBar() {
+      const bar = document.getElementById("cueBar");
+      if (!bar) return;
+      const cues = (activeTrack && Array.isArray(activeTrack.cues)) ? activeTrack.cues : [];
+      if (!cues.length) { bar.classList.remove("show"); bar.innerHTML = ""; return; }
+      bar.classList.add("show");
+      bar.innerHTML = `<span class="cue-label">CUES</span>`;
+      cues.forEach((sec, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cue-chip";
+        b.dataset.cueIdx = String(idx);
+        b.textContent = `C${idx + 1}`;
+        b.title = `Cue ${idx + 1} · ${fmt(sec)} (${lang === "de" ? "Mit LOOP = Cue-zu-Cue Loop" : "With LOOP = Cue-to-Cue Loop"})`;
+        b.onclick = () => {
+          if (!activeTrack) return;
+          ensureAudioGraph();
+          const dur = getPlayDur() || (cues[cues.length - 1] + 20);
+          if (isLoopOn) {
+            const nextSec = (idx + 1 < cues.length) ? cues[idx + 1] : dur;
+            const endSec = Math.max(sec + 1.0, Math.min(dur, nextSec));
+            const bpm = Number(activeTrack.bpm) || 124;
+            const estBars = Math.max(1, Math.round((endSec - sec) / (4 * 60 / bpm)));
+            applyAbLoop(sec, endSec, estBars, true);
+          } else {
+            if (hasAbLoop()) clearAbLoop(false);
+            stopGapless(false);
+            player.currentTime = sec;
+            player.play().catch(() => {});
+          }
+        };
+        bar.appendChild(b);
+      });
+    }
+
     function updateDeck(item) {
       const t = I18N[lang];
       document.getElementById("deckTitle").textContent = item.title;
@@ -1156,6 +1208,7 @@
       document.getElementById("deckMood").textContent = lang === "de" ? (item.mood_de || item.mood_en) : (item.mood_en || item.mood_de);
       renderRecipe(item);
       renderGift(item);
+      renderCueBar();
       document.getElementById("dlMp3").href = item.mp3_url || "#";
       document.getElementById("dlWav").href = item.wav_url || "#";
       document.getElementById("ytLink").href = item.youtube_url || "https://www.youtube.com/@quantenbeatz";
@@ -1976,6 +2029,29 @@
         const px = prog * wW;
         wctx.fillStyle = "#ffffff";
         wctx.fillRect(px - 1 * wSc, 2 * wSc, 2 * wSc, wH - 4 * wSc);
+      }
+
+      // Draw Cut / Cue Markers on Waveform + Highlight Active Cue Pill
+      const cues = (activeTrack && Array.isArray(activeTrack.cues)) ? activeTrack.cues : [];
+      if (cues.length && dur > 0) {
+        let curCueIdx = -1;
+        for (let i = 0; i < cues.length; i++) {
+          const cf = Math.max(0, Math.min(1, cues[i] / dur));
+          const cxp = cf * wW;
+          wctx.fillStyle = "rgba(255,255,255,0.45)";
+          wctx.fillRect(cxp - 0.8 * wSc, 0, 1.6 * wSc, 14 * wSc);
+          wctx.fillStyle = "rgba(255,255,255,0.22)";
+          wctx.fillRect(cxp - 0.5 * wSc, 14 * wSc, 1 * wSc, wH - 16 * wSc);
+          if (curT + 0.15 >= cues[i]) curCueIdx = i;
+        }
+        const cueBarEl = document.getElementById("cueBar");
+        if (cueBarEl) {
+          cueBarEl.querySelectorAll(".cue-chip").forEach((btn, i) => {
+            const isLoopedCue = hasAbLoop() && Math.abs(abLoopStart - cues[i]) < 0.25;
+            btn.classList.toggle("looped", isLoopedCue);
+            btn.classList.toggle("current", !isLoopedCue && i === curCueIdx);
+          });
+        }
       }
 
       if (isRecordingClip) drawRecFrame();
