@@ -851,7 +851,7 @@
     // Web Audio API Live FFT Analyzer + Recorder Tap + Sample-Accurate Gapless Loop Engine (0.0ms gap on iOS/Desktop)
     let audioCtx = null, analyser = null, freqData = null, recDest = null, recGain = null, loopGain = null;
     const loopBufCache = new Map();
-    let gaplessSrc = null, gaplessBuf = null, gaplessPlaying = false, gaplessStartAt = 0, gaplessOffset = 0;
+    let gaplessSrc = null, gaplessBuf = null, gaplessPlaying = false, gaplessStartAt = 0, gaplessOffset = 0, gaplessGen = 0;
 
     function ensureAudioGraph() {
       if (audioCtx) {
@@ -902,7 +902,8 @@
       return trimmed;
     }
 
-    function stopGapless(resetOffset) {
+    function stopGapless(resetOffset, keepGen) {
+      if (!keepGen) gaplessGen++;
       if (gaplessSrc) {
         if (gaplessPlaying && gaplessBuf && audioCtx) {
           gaplessOffset = getPlayTime();
@@ -917,16 +918,18 @@
 
     async function startGapless(item, offsetSec) {
       ensureAudioGraph();
+      const myGen = ++gaplessGen;
       if (audioCtx.state === "suspended") await audioCtx.resume();
+      if (myGen !== gaplessGen) return;
       player.pause();
-      stopGapless(false);
+      stopGapless(false, true);
       const buf = await getGaplessBuffer(item);
-      if (!activeTrack || activeTrack.slug !== item.slug) return;
+      if (myGen !== gaplessGen || !activeTrack || activeTrack.slug !== item.slug) return;
+      stopGapless(false, true);
       gaplessBuf = buf;
       const useAb = hasAbLoop();
       const lStart = useAb ? Math.max(0, Math.min(abLoopStart, buf.duration - 0.1)) : 0;
       const lEnd = useAb ? Math.max(lStart + 0.25, Math.min(abLoopEnd, buf.duration)) : buf.duration;
-      const span = lEnd - lStart;
       let off = offsetSec !== undefined ? offsetSec : gaplessOffset;
       if (useAb) {
         if (off < lStart || off >= lEnd) off = lStart;
@@ -1157,19 +1160,20 @@
       document.getElementById("dlWav").href = item.wav_url || "#";
       document.getElementById("ytLink").href = item.youtube_url || "https://www.youtube.com/@quantenbeatz";
       document.getElementById("deck").classList.add("ready");
-      orbState.textContent = player.paused ? t.paused : t.playing;
+      orbState.textContent = isAudioPlaying() ? t.playing : t.paused;
     }
 
     function selectTrack(item, autoPlay) {
       const changed = !activeTrack || activeTrack.slug !== item.slug;
       activeTrack = item;
       if (changed) {
+        player.pause();
         stopGapless(true);
         gaplessBuf = null;
         abLoopStart = null;
         abLoopEnd = null;
         abLoopBars = 0;
-        setLoop(!!item.mashup);
+        setLoop(!!item.mashup, true);
         updateLoopBarUI();
         try {
           if (location.hash !== `#${item.slug}`) {
@@ -1427,7 +1431,7 @@
     // Loop Toggle (auto-ON for Mashups; disables Fade-In/Out in 8s Clip)
     const btnLoop = document.getElementById("btnLoop");
     let isLoopOn = false;
-    function setLoop(on) {
+    function setLoop(on, silent) {
       isLoopOn = !!on;
       player.loop = isLoopOn;
       if (btnLoop) {
@@ -1440,6 +1444,7 @@
         abLoopBars = 0;
       }
       updateLoopBarUI();
+      if (silent) return;
       if (!isLoopOn && gaplessPlaying && activeTrack) {
         const cur = getPlayTime();
         stopGapless(false);
