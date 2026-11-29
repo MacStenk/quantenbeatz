@@ -1538,7 +1538,16 @@
     const FADE_IN_S = 0.6;
     const FADE_OUT_S = 1.1;
 
-    function drawRecFrame() {
+    // 3D Warp Universe + Comet Streaks for 1080x1920 Video Recordings
+    const recStars = Array.from({ length: 130 }, () => ({
+      ang: Math.random() * Math.PI * 2,
+      d: 0.05 + Math.random() * 0.95,
+      spd: 0.0012 + Math.random() * 0.0032,
+      sz: 1.1 + Math.random() * 2.2
+    }));
+
+    function drawRecFrame(bass) {
+      const b = bass || 0;
       const W = recCanvas.width, H = recCanvas.height;
       rctx.imageSmoothingEnabled = true;
       rctx.imageSmoothingQuality = "high";
@@ -1548,6 +1557,40 @@
       // Draw orbital canvas centered in upper half (with Reels/Shorts top safe-zone)
       const orbSize = 860;
       const orbY = 210;
+      const rcx = W / 2, rcy = orbY + orbSize / 2;
+      const rMax = Math.hypot(W / 2, H - rcy) * 1.05;
+
+      // 3D Warp Starfield & Bass-Reactive Comet Streaks flying out from behind the Orb
+      rctx.lineCap = "round";
+      for (const st of recStars) {
+        const prevD = st.d;
+        st.d += st.spd * (1 + b * 6.5) * (0.28 + st.d * 1.9);
+        if (st.d > 1.08) {
+          st.d = 0.05 + Math.random() * 0.06;
+          st.ang = Math.random() * Math.PI * 2;
+          continue;
+        }
+        const cosA = Math.cos(st.ang), sinA = Math.sin(st.ang);
+        const tailD = Math.max(0.04, prevD - st.spd * (2.5 + b * 14.0) * st.d);
+        const x1 = rcx + cosA * tailD * rMax;
+        const y1 = rcy + sinA * tailD * rMax;
+        const x2 = rcx + cosA * st.d * rMax;
+        const y2 = rcy + sinA * st.d * rMax;
+        const alpha = Math.min(0.95, st.d * (0.34 + b * 0.55));
+
+        rctx.strokeStyle = `rgba(255,255,255,${(alpha * 0.55).toFixed(3)})`;
+        rctx.lineWidth = st.sz * (0.55 + st.d * 0.7);
+        rctx.beginPath();
+        rctx.moveTo(x1, y1);
+        rctx.lineTo(x2, y2);
+        rctx.stroke();
+
+        rctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(3)})`;
+        rctx.beginPath();
+        rctx.arc(x2, y2, st.sz * (0.65 + st.d * 0.85), 0, Math.PI * 2);
+        rctx.fill();
+      }
+
       rctx.drawImage(orb, (W - orbSize) / 2, orbY, orbSize, orbSize);
 
       // Draw crisp 4x transparent qb-logo centered inside orb
@@ -2081,7 +2124,7 @@
         }
       }
 
-      if (isRecordingClip) drawRecFrame();
+      if (isRecordingClip) drawRecFrame(bass);
 
       requestAnimationFrame(animate);
     }
