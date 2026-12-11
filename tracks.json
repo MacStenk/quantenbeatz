@@ -1,5 +1,29 @@
 [
   {
+    "slug": "nebelgesang",
+    "title": "Nebelgesang",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Ethereal Ambient / Cinematic Vocal",
+    "genre_tag": "Ethereal Ambient",
+    "bpm": 0,
+    "key": "Atmospheric Minor",
+    "mood_en": "6-minute ethereal elvish vocal soundscape: silky presence, cathedral reverb depth, calm cinematic atmosphere & deep focus.",
+    "mood_de": "6-minütige sphärische Elfengesang-Klangwelt: seidige Stimm-Präsenz, weiter Kathedralen-Hall, ruhige Kino-Atmosphäre & Tiefenentspannung.",
+    "preview_url": "previews/nebelgesang.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-nebelgesang/nebelgesang.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-nebelgesang/nebelgesang.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-nebelgesang",
+    "youtube_url": "",
+    "cues": [
+      0.0,
+      60.0,
+      140.0,
+      220.0,
+      300.0
+    ],
+    "added": "2026-12-12"
+  },
+  {
     "slug": "nachtstrom-94",
     "title": "Nachtstrom 94",
     "artist": "Steven (QuantenBeatz)",
