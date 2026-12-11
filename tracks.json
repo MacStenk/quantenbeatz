@@ -1,5 +1,32 @@
 [
   {
+    "slug": "nachtstrom-94",
+    "title": "Nachtstrom 94",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Atmospheric Techno / Melodic Electronic",
+    "genre_tag": "Atmospheric Techno",
+    "bpm": 132,
+    "key": "3A",
+    "mood_en": "6-minute atmospheric melodic techno journey at 132 BPM: crisp beats & hi-hats, wide Bb minor soundscapes, floating mid-track breakdown & hypnotic drive.",
+    "mood_de": "6-minütige Atmospheric-Techno-Reise bei 132 BPM: klare Beats & Hi-Hats, weite Bb-Minor-Soundlandschaften, schwebender Mittel-Breakdown & hypnotischer Drive.",
+    "preview_url": "previews/nachtstrom-94.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-nachtstrom-94/nachtstrom-94.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-nachtstrom-94/nachtstrom-94.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-nachtstrom-94",
+    "youtube_url": "https://youtu.be/AguXaHZ_4Uo",
+    "cues": [
+      0.0,
+      14.55,
+      43.64,
+      87.27,
+      160.0,
+      189.09,
+      203.64,
+      305.45
+    ],
+    "added": "2026-12-11"
+  },
+  {
     "slug": "nullpunkt-124",
     "title": "Nullpunkt 124",
     "artist": "Steven (QuantenBeatz)",
