@@ -1,5 +1,36 @@
 [
   {
+    "slug": "before-the-sunrise",
+    "title": "Before the Sunrise",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Melodic Deep Techno / Atmospheric",
+    "genre_tag": "Atmospheric Techno",
+    "bpm": 128,
+    "bpm_exact": 128.0,
+    "beat_phase": 0.074,
+    "key": "5A",
+    "mood_en": "Hypnotic 128 BPM melodic deep techno: punchy C minor club groove, warm pads, haunting spoken-word break, soaring vocals, counter-orbiting 3/16 & 5/16 quantum delays & intimate Memory Outro.",
+    "mood_de": "Hypnotischer Melodic Deep Techno bei 128 BPM: druckvoller C-Minor-Club-Groove, warme Pads, tiefes Spoken-Word-Break, sphärische Vocals, gegenläufige 3/16- & 5/16-Quanten-Delays & intimes Memory Outro.",
+    "preview_url": "previews/before-the-sunrise.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-before-the-sunrise/before-the-sunrise.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-before-the-sunrise/before-the-sunrise.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-before-the-sunrise",
+    "youtube_url": "https://youtu.be/tF78PEOj-A8",
+    "cues": [
+      0.0,
+      15.0,
+      30.0,
+      60.0,
+      120.0,
+      180.0,
+      210.0,
+      240.0,
+      330.0
+    ],
+    "energy": 7,
+    "added": "2026-12-14"
+  },
+  {
     "slug": "entangled-states",
     "title": "Entangled States",
     "artist": "Steven (QuantenBeatz)",
