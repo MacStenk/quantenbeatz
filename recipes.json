@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "rezept-rebuke-digital-dream-x-yubik-delusions-are-inexhaustible",
+    "title": "Digital Dream × Delusions Are Inexhaustible",
+    "artists": "Rebūke × Yubik",
+    "bpm": 127,
+    "target_key": "1A",
+    "added": "2026-12-14",
+    "note_de": "Loop Cue 6 auf Deck A (−1 ST, LOW-Kill) über den langen Vocal-Part ab Cue 5 auf Deck B.",
+    "note_en": "Loop Cue 6 on Deck A (−1 ST, LOW kill) riding over the extended Cue 5 vocal section on Deck B.",
+    "recipe_url": "recipes/dj-rebuke-digital-dream-x-yubik-delusions-are-inexhaustible.json",
+    "deck_a": {
+      "artist": "Rebūke",
+      "title": "Digital Dream",
+      "key": "8A",
+      "target_key": "1A",
+      "pitch": "-1 ST",
+      "cue": "Cue 6",
+      "loop": "1:34,06 – 1:49,18",
+      "length_s": 15.12,
+      "eq": {
+        "low": false,
+        "mid": true,
+        "high": true
+      },
+      "stems": [],
+      "volume": 100,
+      "hot_cues": [
+        "0:03,35",
+        "0:18,47",
+        "0:48,71",
+        "1:03,82",
+        "1:18,94",
+        "1:34,06",
+        "1:49,18",
+        "2:11,86"
+      ]
+    },
+    "deck_b": {
+      "artist": "Yubik",
+      "title": "Delusions Are Inexhaustible",
+      "key": "1A",
+      "target_key": "1A",
+      "pitch": "+0 ST",
+      "cue": "Cue 5",
+      "loop": "2:37,43 – 3:56,11",
+      "length_s": 78.68,
+      "eq": {
+        "low": true,
+        "mid": true,
+        "high": true
+      },
+      "stems": [],
+      "volume": 100,
+      "hot_cues": [
+        "0:00,05",
+        "1:03,00",
+        "1:34,47",
+        "2:05,95",
+        "2:37,43",
+        "3:56,11",
+        "4:43,33",
+        "6:02,02"
+      ]
+    }
+  }
+]

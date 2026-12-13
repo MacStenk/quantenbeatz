@@ -272,6 +272,86 @@
     .row-badge.gift { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
     .row-badge.new { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
 
+    /* Monochrome DJ Recipes Tab (Cut points & settings only — zero audio) */
+    .dj-notice {
+      padding: 10px 12px; margin-bottom: 10px;
+      border: 1px dashed rgba(255,255,255,0.22); border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 1.2px;
+      color: var(--fg-dim); line-height: 1.55; text-transform: uppercase;
+    }
+    .dj-card {
+      border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px;
+      margin-bottom: 12px; background: rgba(255,255,255,0.025);
+      transition: border-color .2s, background .2s;
+    }
+    .dj-card:hover { border-color: var(--line-strong); background: rgba(255,255,255,0.04); }
+    .dj-card.highlight { border-color: #fff; box-shadow: 0 0 0 1px #fff, 0 0 24px rgba(255,255,255,0.12); }
+    .dj-card-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.09);
+    }
+    .dj-card-head .row-bpm { white-space: nowrap; flex-shrink: 0; }
+    .dj-card-title { font-size: 14.5px; font-weight: 600; letter-spacing: 0.3px; color: #fff; line-height: 1.35; }
+    .dj-card-sub { font-family: var(--mono); font-size: 10.5px; color: var(--fg-dim); margin-top: 3px; letter-spacing: 0.8px; }
+    .dj-card-note { font-size: 12px; color: rgba(255,255,255,0.74); margin: 0 0 10px; line-height: 1.5; }
+    .dj-decks { display: flex; flex-direction: column; gap: 8px; }
+    .dj-deck {
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 9px; padding: 9px 11px;
+      background: rgba(0,0,0,0.45); font-family: var(--mono); font-size: 10.5px;
+    }
+    .dj-deck-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .dj-deck-name { color: #fff; font-weight: 600; font-family: var(--sans); font-size: 12.5px; }
+    .dj-deck-key { color: var(--fg-dim); font-size: 10px; letter-spacing: 1px; white-space: nowrap; }
+    .dj-deck-params {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.86); font-size: 10px; letter-spacing: 0.7px;
+    }
+    .dj-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.04);
+    }
+    .dj-chip.cue { border-color: rgba(255,255,255,0.45); color: #fff; font-weight: 700; }
+    .dj-chip.eq-off {
+      background: #fff; color: #000; border-color: #fff; font-weight: 700;
+      text-decoration: line-through;
+    }
+    .dj-cues { margin-top: 7px; }
+    .dj-cues summary {
+      cursor: pointer; color: var(--fg-dim); font-size: 9.5px; letter-spacing: 1.1px;
+      text-transform: uppercase; user-select: none; list-style: none;
+    }
+    .dj-cues summary::-webkit-details-marker { display: none; }
+    .dj-cues summary::before { content: "▸ "; }
+    .dj-cues[open] summary::before { content: "▾ "; }
+    .dj-cues-grid {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
+      font-size: 9.5px; color: var(--fg-dim);
+    }
+    .dj-cues-grid span {
+      padding: 2px 6px; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px;
+    }
+    .dj-cues-grid span.active-cue { border-color: #fff; color: #fff; font-weight: 700; }
+    .dj-actions {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .dj-btn {
+      background: transparent; color: #fff; border: 1px solid var(--line);
+      border-radius: 999px; padding: 5px 11px; font-family: var(--mono);
+      font-size: 9.5px; letter-spacing: 1.1px; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; transition: .18s;
+    }
+    .dj-btn:hover, .dj-btn.done { background: #fff; color: #000; border-color: #fff; }
+    .dj-empty {
+      padding: 24px 12px; text-align: center; font-family: var(--mono);
+      font-size: 11px; color: var(--fg-dim); letter-spacing: 1px;
+    }
+
     /* Right: Futuristic Quantum Index (Clean, Airy, Progressive) */
     .index-col { display: flex; flex-direction: column; min-height: 0; }
     .index-head {
@@ -313,6 +393,8 @@
     @media (max-width: 860px) {
       .track-list-wrap { min-height: 0; }
       .track-list { position: static; max-height: 400px; }
+      .track-list.dj-mode { max-height: none; overflow: visible; padding-bottom: 6px; }
+      .track-list-wrap.dj-mode::after { display: none; }
     }
     .track-row {
       display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px;
@@ -621,6 +703,15 @@
         copied: "Copied ✓",
         indexLabel: "SIGNAL ARCHIVE",
         tracks: "TRACKS",
+        djTab: "DJ RECIPES",
+        djNotice: "CUT POINTS & SETTINGS ONLY · NO AUDIO · BRING YOUR OWN DJ TRACKS (REKORDBOX / SERATO / TRAKTOR / ABLETON)",
+        djCopyText: "COPY RECIPE",
+        djCopyLink: "COPY LINK",
+        djJson: "RECIPE .JSON",
+        djHotCues: "HOT CUES (C1–C8)",
+        djLoopOff: "Loop off",
+        djEqOff: "OFF",
+        djEmpty: "No matching DJ recipes found.",
         licLink: "LICENSE · CC BY 4.0",
         licTitle: "CC BY 4.0 · FREE FOR CREATORS",
         licP1: "Every track in this archive is free for commercial and non-commercial use on YouTube, Shorts, Reels, TikTok, podcasts and livestreams — with zero Content ID claims.",
@@ -661,6 +752,15 @@
         copied: "Kopiert ✓",
         indexLabel: "SIGNAL-ARCHIV",
         tracks: "TRACKS",
+        djTab: "DJ-REZEPTE",
+        djNotice: "NUR CUTPUNKTE & EINSTELLUNGEN · KEIN AUDIO · FÜR DEINE EIGENEN DJ-TRACKS (REKORDBOX / SERATO / TRAKTOR / ABLETON)",
+        djCopyText: "REZEPT KOPIEREN",
+        djCopyLink: "LINK KOPIEREN",
+        djJson: "REZEPT .JSON",
+        djHotCues: "HOT-CUES (C1–C8)",
+        djLoopOff: "Loop aus",
+        djEqOff: "AUS",
+        djEmpty: "Keine passenden DJ-Rezepte gefunden.",
         licLink: "LIZENZ · CC BY 4.0",
         licTitle: "CC BY 4.0 · FREI FÜR CREATOR",
         licP1: "Jeder Track in diesem Archiv ist kostenlos für YouTube, Shorts, Reels, TikTok, Podcasts und Streams nutzbar — komplett ohne Content-ID-Claims und frei für Monetarisierung.",
@@ -676,9 +776,11 @@
 
     let lang = (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
     let allTracks = [];
+    let allDjRecipes = [];
     let filteredTracks = [];
     let activeTrack = null;
     let activeGenre = "ALL";
+    let highlightRecipeSlug = "";
 
     const player = document.getElementById("player");
     const btnPlay = document.getElementById("btnPlay");
@@ -1067,6 +1169,7 @@
         { id: "mashups", label: `MASHUPS (${nMash})` }
       ];
       if (nGifts > 0) tabs.push({ id: "specials", label: `SPECIALS (${nGifts})` });
+      if (allDjRecipes.length > 0) tabs.push({ id: "djrecipes", label: `${I18N[lang].djTab} (${allDjRecipes.length})` });
       box.innerHTML = "";
       tabs.forEach(tb => {
         const b = document.createElement("button");
@@ -1095,9 +1198,146 @@
       return `${months[Math.max(0, parseInt(parts[1], 10) - 1)]} ${parseInt(parts[2], 10)}`;
     }
 
+    function escHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function formatDjRecipeText(r) {
+      const fmtDeck = (lbl, d) => {
+        const name = [d.artist, d.title].filter(Boolean).join(" – ");
+        const keyPart = d.key ? (d.target_key && d.target_key !== d.key ? `${d.key} → ${d.target_key}` : d.key) : "";
+        const eq = d.eq || { low: true, mid: true, high: true };
+        const eqTxt = ["low", "mid", "high"].map(b => `${b.toUpperCase()} ${eq[b] === false ? (lang === "de" ? "aus" : "off") : (lang === "de" ? "an" : "on")}`).join(" · ");
+        const loopTxt = d.loop ? `${d.cue ? d.cue + " · " : ""}${d.loop}${d.length_s ? ` (${d.length_s} s)` : ""}` : I18N[lang].djLoopOff;
+        const cues = (d.hot_cues || []).map((c, i) => (c ? `C${i + 1} ${c}` : null)).filter(Boolean).join(" · ");
+        return `${lbl}: ${name}${keyPart ? ` [${keyPart}]` : ""}\n  Cut/Loop: ${loopTxt}\n  Pitch: ${d.pitch || "+0 ST"} · Vol: ${d.volume ?? 100}% · EQ: ${eqTxt}${cues ? `\n  Hot-Cues: ${cues}` : ""}`;
+      };
+      const shareUrl = `${location.origin}${location.pathname}#${r.slug}`;
+      return [
+        `DJ-Rezept: ${r.title} (${r.artists})`,
+        `${r.bpm} BPM${r.target_key ? ` · ${r.target_key}` : ""} · ${r.added || ""}`,
+        "",
+        fmtDeck("Deck A", r.deck_a || {}),
+        fmtDeck("Deck B", r.deck_b || {}),
+        "",
+        `Quelle: ${shareUrl}`
+      ].join("\n");
+    }
+
+    function renderDjRecipesList(q) {
+      const t = I18N[lang];
+      const list = allDjRecipes.filter(r => {
+        if (!q) return true;
+        const hay = `${r.title} ${r.artists} ${r.bpm} ${r.target_key} ${r.note_de || ""} ${r.note_en || ""} ${r.deck_a?.artist || ""} ${r.deck_a?.title || ""} ${r.deck_b?.artist || ""} ${r.deck_b?.title || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+      document.getElementById("trackCount").textContent = `${String(list.length).padStart(2, "0")} ${t.djTab}`;
+      const ul = document.getElementById("trackList");
+      ul.innerHTML = "";
+
+      const notice = document.createElement("li");
+      notice.className = "dj-notice";
+      notice.textContent = t.djNotice;
+      ul.appendChild(notice);
+
+      if (!list.length) {
+        const empty = document.createElement("li");
+        empty.className = "dj-empty";
+        empty.textContent = t.djEmpty;
+        ul.appendChild(empty);
+        return;
+      }
+
+      const renderDeck = (lbl, d) => {
+        const name = [d.artist, d.title].filter(Boolean).join(" – ");
+        const keyStr = d.key ? (d.target_key && d.target_key !== d.key ? `${d.key} → ${d.target_key}` : d.key) : "";
+        const pitchStr = d.pitch || "+0 ST";
+        const eq = d.eq || { low: true, mid: true, high: true };
+        const eqPills = ["low", "mid", "high"].map(b => {
+          const isOff = eq[b] === false;
+          return isOff
+            ? `<span class="dj-chip eq-off">${b.toUpperCase()} ${t.djEqOff}</span>`
+            : `<span class="dj-chip">${b.toUpperCase()}</span>`;
+        }).join("");
+        const lenStr = d.length_s ? ` (${lang === "de" ? String(d.length_s).replace(".", ",") : d.length_s} s)` : "";
+        const cutHtml = d.loop
+          ? `<span class="dj-chip cue">${d.cue ? escHtml(d.cue) + " · " : ""}${escHtml(d.loop)}${lenStr}</span>`
+          : `<span class="dj-chip">${escHtml(t.djLoopOff)}</span>`;
+        const activeCueNum = d.cue && /^Cue\s+(\d+)$/i.test(d.cue) ? parseInt(d.cue.replace(/\D/g, ""), 10) : 0;
+        const cues = (d.hot_cues || []).map((c, i) => (c ? `<span class="${activeCueNum === i + 1 ? "active-cue" : ""}">C${i + 1} ${escHtml(c)}</span>` : "")).filter(Boolean).join("");
+        const cuesHtml = cues ? `<details class="dj-cues"><summary>${t.djHotCues}</summary><div class="dj-cues-grid">${cues}</div></details>` : "";
+        return `
+          <div class="dj-deck">
+            <div class="dj-deck-top">
+              <div><span class="recipe-deck">${lbl}</span><span class="dj-deck-name">${escHtml(name)}</span></div>
+              <span class="dj-deck-key">${escHtml(keyStr)}${keyStr ? " · " : ""}${escHtml(pitchStr)}</span>
+            </div>
+            <div class="dj-deck-params">${cutHtml}${eqPills}</div>
+            ${cuesHtml}
+          </div>`;
+      };
+
+      list.forEach((r, idx) => {
+        const li = document.createElement("li");
+        li.className = "dj-card" + (highlightRecipeSlug === r.slug ? " highlight" : "");
+        li.dataset.recipeSlug = r.slug;
+        const newBadge = isNewTrack(r) ? `<span class="row-badge new">${lang === "de" ? "NEU" : "NEW"}</span>` : "";
+        const dateStr = r.added ? ` · ${fmtAdded(r.added)}` : "";
+        const note = lang === "de" ? (r.note_de || r.note_en || "") : (r.note_en || r.note_de || "");
+        const dlHtml = r.recipe_url ? `<a class="dj-btn" href="${escHtml(r.recipe_url)}" download>${t.djJson}</a>` : "";
+        const noAudioTag = lang === "de" ? "KEIN AUDIO" : "NO AUDIO";
+        li.innerHTML = `
+          <div class="dj-card-head">
+            <div>
+              <div class="dj-card-title"><span class="row-num" style="margin-right:8px;">${String(idx + 1).padStart(2, "0")}</span>${escHtml(r.title)}${newBadge}</div>
+              <div class="dj-card-sub">${escHtml(r.artists)}${dateStr} · ${noAudioTag}</div>
+            </div>
+            <div class="row-bpm">${r.bpm} BPM<div class="row-sub">${escHtml(r.target_key || "")}</div></div>
+          </div>
+          ${note ? `<p class="dj-card-note">${escHtml(note)}</p>` : ""}
+          <div class="dj-decks">
+            ${renderDeck("DECK A", r.deck_a || {})}
+            ${renderDeck("DECK B", r.deck_b || {})}
+          </div>
+          <div class="dj-actions">
+            <button type="button" class="dj-btn btn-copy-recipe">${t.djCopyText}</button>
+            <button type="button" class="dj-btn btn-copy-rlink">${t.djCopyLink}</button>
+            ${dlHtml}
+          </div>
+        `;
+        const copyBtn = li.querySelector(".btn-copy-recipe");
+        copyBtn.onclick = () => {
+          const txt = formatDjRecipeText(r);
+          (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(() => {
+            const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+          }).finally(() => {
+            copyBtn.textContent = t.copied; copyBtn.classList.add("done");
+            setTimeout(() => { copyBtn.textContent = I18N[lang].djCopyText; copyBtn.classList.remove("done"); }, 2000);
+          });
+        };
+        const linkBtn = li.querySelector(".btn-copy-rlink");
+        linkBtn.onclick = () => {
+          const url = `${location.origin}${location.pathname}#${r.slug}`;
+          history.replaceState(null, "", `#${r.slug}`);
+          (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(() => {
+            const ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+          }).finally(() => {
+            linkBtn.textContent = t.copied; linkBtn.classList.add("done");
+            setTimeout(() => { linkBtn.textContent = I18N[lang].djCopyLink; linkBtn.classList.remove("done"); }, 2000);
+          });
+        };
+        ul.appendChild(li);
+      });
+    }
+
     function renderList() {
       renderCatTabs();
       const q = document.getElementById("search").value.trim().toLowerCase();
+      const isDj = activeCat === "djrecipes";
+      const ulEl = document.getElementById("trackList");
+      ulEl.classList.toggle("dj-mode", isDj);
+      ulEl.parentElement.classList.toggle("dj-mode", isDj);
+      if (isDj) { renderDjRecipesList(q); return; }
       filteredTracks = allTracks.filter(item => {
         if (activeCat === "flow" && !isFlowTrack(item)) return false;
         if (activeCat === "club" && (isFlowTrack(item) || item.mashup || item.gift)) return false;
@@ -2160,21 +2400,46 @@
       return allTracks.find(t => t.slug === slug) || null;
     }
 
+    function recipeFromUrl() {
+      const hashSlug = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+      if (!hashSlug) return null;
+      return allDjRecipes.find(r => r.slug === hashSlug) || null;
+    }
+
+    function openRecipeFromUrl() {
+      const rec = recipeFromUrl();
+      if (!rec) return false;
+      activeCat = "djrecipes";
+      highlightRecipeSlug = rec.slug;
+      renderList();
+      const card = document.querySelector(`[data-recipe-slug="${CSS.escape(rec.slug)}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return true;
+    }
+
     window.addEventListener("hashchange", () => {
+      if (openRecipeFromUrl()) return;
       const target = trackFromUrl();
       if (target && (!activeTrack || activeTrack.slug !== target.slug)) {
         selectTrack(target, false);
       }
     });
 
-    fetch("tracks.json", { cache: "no-store" })
-      .then(r => r.json())
-      .then(data => {
-        allTracks = data;
-        applyLang();
-        const initial = trackFromUrl() || allTracks[0];
-        if (initial) selectTrack(initial, false);
-      });
+    Promise.all([
+      fetch("tracks.json", { cache: "no-store" }).then(r => r.json()),
+      fetch("recipes.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : [])).catch(() => [])
+    ]).then(([data, djRecipes]) => {
+      allTracks = data;
+      allDjRecipes = Array.isArray(djRecipes) ? djRecipes : [];
+      const initialRecipe = recipeFromUrl();
+      applyLang();
+      const initial = trackFromUrl() || allTracks[0];
+      if (initial) selectTrack(initial, false);
+      if (initialRecipe) {
+        try { history.replaceState(null, "", `#${initialRecipe.slug}`); } catch (_) {}
+        openRecipeFromUrl();
+      }
+    });
   </script>
 </body>
 </html>

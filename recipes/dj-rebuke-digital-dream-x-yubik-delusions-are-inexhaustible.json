@@ -1,0 +1,111 @@
+{
+ "id": 12,
+ "name": "Rebūke – Digital Dream + Yubik – Delusions Are Inexhaustible",
+ "created": "2026-12-14T00:15:41",
+ "recipe": {
+  "song_a": 62,
+  "song_b": 65,
+  "halbtoene_a": -1,
+  "halbtoene_b": 0,
+  "stems_a": null,
+  "stems_b": null,
+  "loop_a": {
+   "mode": "cue",
+   "size": 16,
+   "start": 94.06,
+   "end": 109.18
+  },
+  "loop_b": {
+   "mode": "cue",
+   "size": 16,
+   "start": 157.43,
+   "end": 236.11
+  },
+  "lautstaerke_a": 1,
+  "lautstaerke_b": 1,
+  "eq_a": {
+   "low": false,
+   "mid": true,
+   "high": true
+  },
+  "eq_b": {
+   "low": true,
+   "mid": true,
+   "high": true
+  },
+  "ablaeufe": {
+   "a": {
+    "schritte": [],
+    "wiederholen": true
+   },
+   "b": {
+    "schritte": [],
+    "wiederholen": true
+   },
+   "c": {
+    "schritte": [],
+    "wiederholen": true
+   },
+   "d": {
+    "schritte": [],
+    "wiederholen": true
+   },
+   "gewaehlt": "a"
+  },
+  "filter_a": 0,
+  "fx_a": {
+   "effekt": "echo",
+   "an": false,
+   "mix": 0.5,
+   "param": 1,
+   "st2": 0.45
+  },
+  "filter_b": 0,
+  "fx_b": {
+   "effekt": "echo",
+   "an": false,
+   "mix": 0.5,
+   "param": 1,
+   "st2": 0.45
+  },
+  "filter_bank": 0,
+  "fx_bank": {
+   "effekt": "echo",
+   "an": false,
+   "mix": 0.5,
+   "param": 1,
+   "st2": 0.45
+  },
+  "hot_a": [
+   3.35,
+   18.47,
+   48.71,
+   63.82,
+   78.94,
+   94.06,
+   109.18,
+   131.86
+  ],
+  "hot_b": [
+   0.05,
+   63,
+   94.47,
+   125.95,
+   157.43,
+   236.11,
+   283.33,
+   362.02
+  ],
+  "bank": [],
+  "master": {
+   "quelle": "a",
+   "bpm": 127
+  },
+  "modus": "mashup",
+  "phrase": false,
+  "namen": {
+   "a": "Rebūke – Digital Dream",
+   "b": "Yubik – Delusions Are Inexhaustible"
+  }
+ }
+}
