@@ -977,7 +977,8 @@
     let audioCtx = null, analyser = null, freqData = null, recDest = null, recGain = null, masterGain = null;
     let currentVol = 0.85;
     function volToGain(v) {
-      return v <= 0.001 ? 0 : Math.pow(v, 1.6);
+      // True logarithmic studio fader taper: -42 dB (near 0%) to 0 dB (100%) = ~3.5 dB per LED bar
+      return v <= 0.001 ? 0 : Math.pow(10, (-42 * (1 - v)) / 20);
     }
     const loopBufCache = new Map();
     let gaplessSrc = null, gaplessBuf = null, gaplessPlaying = false, gaplessStartAt = 0, gaplessOffset = 0, gaplessGen = 0;
