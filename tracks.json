@@ -1,5 +1,32 @@
 [
   {
+    "slug": "schranz-157",
+    "title": "Schranz 157",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Hard Techno / Schranz",
+    "genre_tag": "Schranz",
+    "bpm": 150,
+    "bpm_exact": 149.91,
+    "beat_phase": 0.33,
+    "key": "11A",
+    "mood_en": "Relentless 150 BPM industrial schranz: pounding 47 Hz F# minor sub-kick, sliced rhythmic vocal chops, metallic percussion & full peak-time warehouse pressure.",
+    "mood_de": "Treibender 150-BPM-Industrial-Schranz: massiver 47-Hz-F#-Minor-Sub-Kick, zerhackte rhythmische Vocal-Chops, metallische Percussion & voller Peak-Time-Clubdruck.",
+    "preview_url": "previews/schranz-157.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-schranz-157/schranz-157.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-schranz-157/schranz-157.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-schranz-157",
+    "youtube_url": "https://youtu.be/_45DphvtpS0",
+    "cues": [
+      0.33,
+      18.74,
+      95.99,
+      109.2,
+      167.23
+    ],
+    "energy": 10,
+    "added": "2026-12-14"
+  },
+  {
     "slug": "4-am-concrete",
     "title": "4 AM Concrete",
     "artist": "Steven (QuantenBeatz)",
