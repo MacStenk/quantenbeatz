@@ -1,5 +1,36 @@
 [
   {
+    "slug": "4-am-concrete",
+    "title": "4 AM Concrete",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Melodic Underground Techno / Peak-Time",
+    "genre_tag": "Deep Techno",
+    "bpm": 124,
+    "bpm_exact": 124.0,
+    "beat_phase": 0.0,
+    "key": "5A",
+    "mood_en": "Driving 124 BPM melodic underground techno: dry C minor club kick, raw lead synth, haunting vocals, deep acid breakdown & counter-orbiting 3/16 & 5/16 quantum delays.",
+    "mood_de": "Treibender 124-BPM-Melodic-Underground-Techno: trockene C-Minor-Club-Kick, roher Lead-Synth, atmosphärische Vocals, tiefer Acid-Breakdown & gegenläufige 3/16- & 5/16-Quanten-Delays.",
+    "preview_url": "previews/4-am-concrete.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-4-am-concrete/4-am-concrete.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-4-am-concrete/4-am-concrete.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-4-am-concrete",
+    "youtube_url": "https://youtu.be/IhPcguLB6Lw",
+    "cues": [
+      0.0,
+      30.97,
+      60.0,
+      120.0,
+      164.52,
+      205.16,
+      259.35,
+      282.58,
+      342.58
+    ],
+    "energy": 8,
+    "added": "2026-12-14"
+  },
+  {
     "slug": "before-the-sunrise",
     "title": "Before the Sunrise",
     "artist": "Steven (QuantenBeatz)",
