@@ -170,19 +170,22 @@
     /* Minimalist Hardware Volume Fader (Segmented LED Bars) */
     .vol-row {
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      margin: -4px 0 18px; user-select: none;
+      margin: -4px 0 18px; user-select: none; -webkit-user-select: none;
     }
     .vol-btn {
       background: transparent; border: none; color: var(--fg-dim); cursor: pointer;
-      display: grid; place-items: center; padding: 4px; transition: color .18s;
+      display: grid; place-items: center; padding: 6px; min-width: 34px; min-height: 34px;
+      touch-action: manipulation; transition: color .18s;
     }
     .vol-btn:hover { color: #fff; }
     .vol-bars {
-      display: flex; align-items: flex-end; gap: 3px; height: 18px; cursor: pointer; padding: 2px 4px;
+      display: flex; align-items: flex-end; gap: 3px; height: 18px; cursor: pointer;
+      padding: 12px 6px; margin: -10px 0; touch-action: none;
+      -webkit-user-select: none; user-select: none;
     }
     .vol-bar {
       width: 4px; border-radius: 2px; background: rgba(255,255,255,0.18);
-      transition: background .12s, box-shadow .12s, transform .12s;
+      pointer-events: none; transition: background .12s, box-shadow .12s, transform .12s;
     }
     .vol-bar.on { background: #fff; box-shadow: 0 0 8px rgba(255,255,255,0.45); }
     .vol-bars:hover .vol-bar.on { transform: scaleY(1.08); }
@@ -970,14 +973,19 @@
       } catch (_) {}
     }
 
-    // Web Audio API Live FFT Analyzer + Recorder Tap + Sample-Accurate Gapless Loop Engine (0.0ms gap on iOS/Desktop)
-    let audioCtx = null, analyser = null, freqData = null, recDest = null, recGain = null, loopGain = null;
+    // Web Audio API Live FFT Analyzer + Master Gain (iOS Safari compatible) + Recorder Tap + Sample-Accurate Gapless Loop Engine
+    let audioCtx = null, analyser = null, freqData = null, recDest = null, recGain = null, masterGain = null;
+    let currentVol = 0.85;
+    function volToGain(v) {
+      return v <= 0.001 ? 0 : Math.pow(v, 1.6);
+    }
     const loopBufCache = new Map();
     let gaplessSrc = null, gaplessBuf = null, gaplessPlaying = false, gaplessStartAt = 0, gaplessOffset = 0, gaplessGen = 0;
 
     function ensureAudioGraph() {
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
       if (audioCtx) {
-        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (audioCtx.state !== "running") audioCtx.resume().catch(() => {});
         return;
       }
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -985,14 +993,18 @@
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 256;
       analyser.smoothingTimeConstant = 0.82;
-      loopGain = audioCtx.createGain();
-      loopGain.gain.value = player.muted ? 0 : player.volume;
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = volToGain(currentVol);
+      // Keep <audio> at unity once routed through Web Audio masterGain:
+      // prevents double attenuation on desktop and enables true volume/mute on iOS Safari
+      // where HTMLMediaElement.volume is read-only.
+      try { player.volume = 1; player.muted = false; } catch (_) {}
       recGain = audioCtx.createGain();
       recGain.gain.value = 1.0;
       recDest = audioCtx.createMediaStreamDestination();
       src.connect(analyser);
-      loopGain.connect(analyser);
-      analyser.connect(audioCtx.destination);
+      analyser.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
       analyser.connect(recGain);
       recGain.connect(recDest);
       freqData = new Uint8Array(analyser.frequencyBinCount);
@@ -1041,7 +1053,7 @@
     async function startGapless(item, offsetSec) {
       ensureAudioGraph();
       const myGen = ++gaplessGen;
-      if (audioCtx.state === "suspended") await audioCtx.resume();
+      if (audioCtx.state !== "running") await audioCtx.resume();
       if (myGen !== gaplessGen) return;
       player.pause();
       stopGapless(false, true);
@@ -1063,7 +1075,7 @@
       src.loop = true;
       src.loopStart = lStart;
       src.loopEnd = lEnd;
-      src.connect(loopGain);
+      src.connect(analyser);
       src.start(0, off);
       gaplessSrc = src;
       gaplessStartAt = audioCtx.currentTime - (off - lStart);
@@ -1642,7 +1654,7 @@
     });
     document.getElementById("btnClearLoop").onclick = () => clearAbLoop(true);
 
-    // Hardware Segmented Volume Control (Click, Drag, Wheel, Mute, localStorage)
+    // Hardware Segmented Volume Control (Click, Drag, Touch, Wheel, Mute, localStorage)
     const volBarsEl = document.getElementById("volBars");
     const volPctEl = document.getElementById("volPct");
     const btnMute = document.getElementById("btnMute");
@@ -1650,6 +1662,7 @@
     const VOL_STEPS = 12;
     let savedVol = parseFloat(localStorage.getItem("qb_vol"));
     if (!isFinite(savedVol) || savedVol < 0 || savedVol > 1) savedVol = 0.85;
+    currentVol = savedVol;
     let lastNonZeroVol = savedVol > 0.05 ? savedVol : 0.85;
 
     const volBarNodes = [];
@@ -1663,9 +1676,19 @@
 
     function applyVolume(v) {
       const clamped = Math.max(0, Math.min(1, v));
-      player.volume = clamped;
-      player.muted = clamped === 0;
-      if (loopGain && audioCtx) loopGain.gain.setValueAtTime(clamped, audioCtx.currentTime);
+      currentVol = clamped;
+      if (masterGain && audioCtx) {
+        if (audioCtx.state !== "running") audioCtx.resume().catch(() => {});
+        try { player.volume = 1; player.muted = false; } catch (_) {}
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(volToGain(clamped), now, 0.015);
+      } else {
+        try {
+          player.volume = clamped;
+          player.muted = clamped === 0;
+        } catch (_) {}
+      }
       if (clamped > 0.02) lastNonZeroVol = clamped;
       try { localStorage.setItem("qb_vol", String(clamped)); } catch (_) {}
       const lit = Math.round(clamped * VOL_STEPS);
@@ -1681,21 +1704,32 @@
     let draggingVol = false;
     function setVolFromClientX(clientX) {
       const rect = volBarsEl.getBoundingClientRect();
-      const frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      if (!rect.width) return;
+      let frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      if (frac < 0.04) frac = 0;
+      else if (frac > 0.96) frac = 1;
       applyVolume(frac);
     }
     volBarsEl.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
       draggingVol = true;
-      volBarsEl.setPointerCapture(e.pointerId);
+      try { volBarsEl.setPointerCapture(e.pointerId); } catch (_) {}
       setVolFromClientX(e.clientX);
     });
-    volBarsEl.addEventListener("pointermove", (e) => { if (draggingVol) setVolFromClientX(e.clientX); });
-    volBarsEl.addEventListener("pointerup", () => { draggingVol = false; });
+    volBarsEl.addEventListener("pointermove", (e) => {
+      if (!draggingVol) return;
+      e.preventDefault();
+      setVolFromClientX(e.clientX);
+    });
+    const stopVolDrag = () => { draggingVol = false; };
+    volBarsEl.addEventListener("pointerup", stopVolDrag);
+    volBarsEl.addEventListener("pointercancel", stopVolDrag);
+    volBarsEl.addEventListener("lostpointercapture", stopVolDrag);
     volBarsEl.addEventListener("wheel", (e) => {
       e.preventDefault();
-      applyVolume(player.volume + (e.deltaY < 0 ? 0.08 : -0.08));
+      applyVolume(currentVol + (e.deltaY < 0 ? 0.08 : -0.08));
     }, { passive: false });
-    btnMute.onclick = () => { applyVolume(player.volume > 0 ? 0 : lastNonZeroVol); };
+    btnMute.onclick = () => { applyVolume(currentVol > 0 ? 0 : lastNonZeroVol); };
     applyVolume(savedVol);
 
     document.getElementById("btnCredit").onclick = async () => {
