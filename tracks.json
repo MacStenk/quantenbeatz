@@ -1,5 +1,33 @@
 [
   {
+    "slug": "sub-boost",
+    "title": "Sub Boost",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Hard Techno / Schranz",
+    "genre_tag": "Schranz",
+    "bpm": 150,
+    "bpm_exact": 150.0,
+    "beat_phase": 0.07,
+    "key": "11A",
+    "mood_en": "Relentless 150 BPM industrial schranz: deep 45 Hz F# minor sub foundation, tight club punch, driving low-mids & full PA-ready warehouse pressure with dark reverb outro.",
+    "mood_de": "Gnadenloser 150-BPM-Industrial-Schranz: tiefes 45-Hz-F#-Minor-Sub-Fundament, knallender Club-Punch, druckvolle Low-Mids & kompromissloser PA-Antrieb mit dunklem Hall-Outro.",
+    "preview_url": "previews/sub-boost.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-sub-boost/sub-boost.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-sub-boost/sub-boost.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-sub-boost",
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.07,
+      76.87,
+      89.67,
+      140.87,
+      201.67,
+      251.67
+    ],
+    "energy": 10,
+    "added": "2026-12-15"
+  },
+  {
     "slug": "schranz-157",
     "title": "Schranz 157",
     "artist": "Steven (QuantenBeatz)",
