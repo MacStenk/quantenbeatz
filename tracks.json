@@ -1,5 +1,33 @@
 [
   {
+    "slug": "industrial-acid-beat-cut",
+    "title": "Industrial Acid (Beat-Cut Edit)",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Industrial Acid / Electro Club",
+    "genre_tag": "Acid Techno",
+    "bpm": 127,
+    "bpm_exact": 127.0,
+    "beat_phase": 0.073,
+    "key": "12A",
+    "mood_en": "127 BPM UK spoken-word industrial acid anthem: deep C# minor mono sub-bass, sharp 303 synth lines, dub delay throws & 8 surgical DJ Beat Cuts dropping straight into dead silence before every slam.",
+    "mood_de": "127-BPM-Industrial-Acid-Anthem mit UK-Spoken-Word: tiefer C#-Minor-Mono-Subbass, bissige 303-Acid-Lines, Dub-Delay-Throws & 8 knallharte DJ-Beat-Cuts aus der Stille direkt in den Drop.",
+    "preview_url": "previews/industrial-acid-beat-cut.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-industrial-acid-beat-cut/industrial-acid-beat-cut.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-industrial-acid-beat-cut/industrial-acid-beat-cut.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-industrial-acid-beat-cut",
+    "youtube_url": "https://youtu.be/-yaStY08KpM",
+    "cues": [
+      0.07,
+      15.19,
+      45.43,
+      60.55,
+      142.75,
+      150.31
+    ],
+    "energy": 9,
+    "added": "2026-12-26"
+  },
+  {
     "slug": "echo-chamber",
     "title": "Echo Chamber",
     "artist": "Steven (QuantenBeatz)",
