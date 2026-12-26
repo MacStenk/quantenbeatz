@@ -1,5 +1,33 @@
 [
   {
+    "slug": "echo-chamber",
+    "title": "Echo Chamber",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Dub Techno / Dark Warehouse",
+    "genre_tag": "Dub Techno",
+    "bpm": 128,
+    "bpm_exact": 128.0,
+    "beat_phase": 0.02,
+    "key": "5A",
+    "mood_en": "Hypnotic 128 BPM Berlin warehouse dub techno: deep 50 Hz C minor mono sub-bass, syncopated broken-beat drums, icy 3/16 Space Echo chords & an atmospheric analog arpeggio finale.",
+    "mood_de": "Hypnotischer 128-BPM-Berlin-Warehouse-Dub-Techno: tiefer 50-Hz-C-Minor-Mono-Subbass, synkopierte Keller-Drums, eisige 3/16-Space-Echo-Chords & ein atmosphärisches Analog-Arpeggio-Finale.",
+    "preview_url": "previews/echo-chamber.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-echo-chamber/echo-chamber.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-echo-chamber/echo-chamber.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-echo-chamber",
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.02,
+      18.75,
+      45.0,
+      71.25,
+      116.25,
+      165.0
+    ],
+    "energy": 8,
+    "added": "2026-12-26"
+  },
+  {
     "slug": "drei-haselnuesse-keller-edit",
     "title": "Drei Haselnüsse (Keller Peak-Hour Edit)",
     "artist": "Steven (QuantenBeatz)",
