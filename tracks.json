@@ -1,5 +1,33 @@
 [
   {
+    "slug": "drei-haselnuesse-keller-edit",
+    "title": "Drei Haselnüsse (Keller Peak-Hour Edit)",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "Dark Techno / Peak-Time Keller",
+    "genre_tag": "Dark Techno",
+    "bpm": 142,
+    "bpm_exact": 142.0,
+    "beat_phase": 0.083,
+    "key": "5A",
+    "mood_en": "142 BPM Berlin basement bootleg: relentless peak-hour kick, deep mono acid bass, smooth Xone filter sweeps & iconic Cinderella motif with a full warehouse orchestra break at 2:15 (Unofficial Club Edit).",
+    "mood_de": "142-BPM-Berlin-Keller-Bootleg: knochenharte Peak-Hour-Kick, tiefer Mono-Acid-Bass, dunkle Xone-Filterfahrten & das ikonische Aschenbrödel-Motiv mit freiem Orchester-Break bei 2:15 (Unofficial Club Edit).",
+    "preview_url": "previews/drei-haselnuesse-keller-edit.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-drei-haselnuesse-keller-edit/drei-haselnuesse-keller-edit.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-drei-haselnuesse-keller-edit/drei-haselnuesse-keller-edit.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-drei-haselnuesse-keller-edit",
+    "youtube_url": "https://www.youtube.com/@quantenbeatz",
+    "cues": [
+      0.08,
+      27.13,
+      54.17,
+      135.3,
+      162.34,
+      189.38
+    ],
+    "energy": 9,
+    "added": "2026-12-26"
+  },
+  {
     "slug": "sub-boost",
     "title": "Sub Boost",
     "artist": "Steven (QuantenBeatz)",
