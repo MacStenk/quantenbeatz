@@ -1,5 +1,34 @@
 [
   {
+    "slug": "rhythm-roots-beat-cut",
+    "title": "Rhythm Roots (Extended Beat-Cut Edit)",
+    "artist": "Steven (QuantenBeatz)",
+    "genre": "90s Techno / UK Sound System",
+    "genre_tag": "Acid Techno",
+    "bpm": 128,
+    "bpm_exact": 128.0,
+    "beat_phase": 0.124,
+    "key": "5A",
+    "mood_en": "4:55 extended 128 BPM 90s UK sound-system club anthem: tuned 52 Hz Berlin sub-kick, adaptive C minor mono sub-bass, rave synth drops, dub delay throws & 9 surgical DJ Beat Cuts.",
+    "mood_de": "4:55-Extended-128-BPM-90er-Sound-System-Club-Anthem: getunter 52-Hz-Sub-Kick, adaptiver C-Minor-Mono-Subbass, 90er-Rave-Drops, Dub-Delay-Throws & 9 rasiermesserscharfe DJ-Beat-Cuts.",
+    "preview_url": "previews/rhythm-roots-beat-cut.mp3",
+    "mp3_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-rhythm-roots-beat-cut/rhythm-roots-beat-cut.mp3",
+    "wav_url": "https://github.com/MacStenk/quantenbeatz/releases/download/track-rhythm-roots-beat-cut/rhythm-roots-beat-cut.wav",
+    "release_url": "https://github.com/MacStenk/quantenbeatz/releases/tag/track-rhythm-roots-beat-cut",
+    "youtube_url": "https://youtu.be/FHLzkF_Lj_w",
+    "cues": [
+      0.12,
+      22.62,
+      60.12,
+      105.12,
+      120.12,
+      195.12,
+      217.62
+    ],
+    "energy": 9,
+    "added": "2026-12-27"
+  },
+  {
     "slug": "industrial-acid-beat-cut",
     "title": "Industrial Acid (Beat-Cut Edit)",
     "artist": "Steven (QuantenBeatz)",
